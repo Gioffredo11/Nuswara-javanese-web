@@ -1,5 +1,5 @@
 // Nuswara Service Worker - Offline Studio & Font Caching
-const CACHE_NAME = 'nuswara-edge-v2';
+const CACHE_NAME = 'nuswara-edge-v3';
 const PRECACHE_URLS = [
   '/',
   '/aksara',
@@ -24,6 +24,7 @@ self.addEventListener('activate', (event) => {
       return Promise.all(
         keys.map((key) => {
           if (key !== CACHE_NAME) {
+            console.log('Nuswara SW: Clearing old cache', key);
             return caches.delete(key);
           }
         })
@@ -32,10 +33,44 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+  }
+});
+
 self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
 
-  // Cache-first for fonts and static media
+  // Network-first for navigation (HTML page) to guarantee fresh deployments
+  if (event.request.mode === 'navigate') {
+    event.respondWith(
+      fetch(event.request)
+        .then((networkResponse) => {
+          if (networkResponse && networkResponse.status === 200) {
+            const responseClone = networkResponse.clone();
+            caches.open(CACHE_NAME).then((cache) => {
+              cache.put(event.request, responseClone);
+            });
+          }
+          return networkResponse;
+        })
+        .catch(() => {
+          return caches.match(event.request).then((matching) => {
+            return matching || caches.match('/aksara') || caches.match('/');
+          });
+        })
+    );
+    return;
+  }
+
+  // Network-only / pass-through for Next.js internal RSC and data prefetch
+  if (url.searchParams.has('_rsc') || url.pathname.includes('/api/')) {
+    event.respondWith(fetch(event.request));
+    return;
+  }
+
+  // Cache-first for fonts and static font files
   if (
     url.pathname.endsWith('.woff2') ||
     url.pathname.endsWith('.ttf') ||
@@ -53,18 +88,6 @@ self.addEventListener('fetch', (event) => {
             });
           }
           return networkResponse;
-        });
-      })
-    );
-    return;
-  }
-
-  // Network-first with offline fallback for navigation
-  if (event.request.mode === 'navigate') {
-    event.respondWith(
-      fetch(event.request).catch(() => {
-        return caches.match(event.request).then((matching) => {
-          return matching || caches.match('/aksara') || caches.match('/');
         });
       })
     );
@@ -89,7 +112,25 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Stale-while-revalidate for other requests
+  // Network-first for Next.js build chunks (fallback to cache if offline)
+  if (url.pathname.startsWith('/_next/static/')) {
+    event.respondWith(
+      fetch(event.request)
+        .then((networkResponse) => {
+          if (networkResponse && networkResponse.status === 200) {
+            const responseClone = networkResponse.clone();
+            caches.open(CACHE_NAME).then((cache) => {
+              cache.put(event.request, responseClone);
+            });
+          }
+          return networkResponse;
+        })
+        .catch(() => caches.match(event.request))
+    );
+    return;
+  }
+
+  // Stale-while-revalidate for other static assets
   event.respondWith(
     caches.match(event.request).then((cachedResponse) => {
       const fetchPromise = fetch(event.request).then((networkResponse) => {
@@ -106,4 +147,3 @@ self.addEventListener('fetch', (event) => {
     })
   );
 });
-
