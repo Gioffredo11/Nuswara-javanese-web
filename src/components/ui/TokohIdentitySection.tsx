@@ -44,30 +44,16 @@ export function TokohIdentitySection() {
       {/* Editorial Header */}
       <div className="border-b border-[#C5A059]/20 pb-6">
         <ScrollReveal direction="up" distance={30}>
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <div className="space-y-1.5">
-              <span className="text-xs font-mono uppercase tracking-[0.2em] text-[#C5A059] font-medium block">
-                [ ARSIP // 02 ] — WARISAN KETELADANAN BANGSA
+          <div className="space-y-1.5">
+            <span className="text-xs font-mono uppercase tracking-[0.2em] text-[#C5A059] font-medium block">
+              [ ARSIP // 02 ] — WARISAN KETELADANAN BANGSA
+            </span>
+            <h2 className="font-editorial text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#F4EFE6] leading-[1.05]">
+              Mereka meninggalkan jejak.{' '}
+              <span className="italic font-normal text-gold-gradient block mt-1">
+                Kita meneruskan makna.
               </span>
-              <h2 className="font-editorial text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#F4EFE6] leading-[1.05]">
-                Mereka meninggalkan jejak.{' '}
-                <span className="italic font-normal text-gold-gradient block mt-1">
-                  Kita meneruskan makna.
-                </span>
-              </h2>
-            </div>
-
-            {/* Primary Action Button: Direktori Tokoh */}
-            <div className="shrink-0">
-              <Link
-                href="/tokoh"
-                className="inline-flex items-center gap-2 px-5 py-3 bg-[#C5A059] hover:bg-[#D5B36E] text-[#0C0A08] font-mono text-xs font-semibold uppercase tracking-wider transition-all duration-300 group cursor-pointer shadow-lg rounded-xl"
-              >
-                <BookOpen className="w-4 h-4 text-[#0C0A08]" />
-                <span>Buka Direktori Tokoh</span>
-                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-              </Link>
-            </div>
+            </h2>
           </div>
         </ScrollReveal>
       </div>
