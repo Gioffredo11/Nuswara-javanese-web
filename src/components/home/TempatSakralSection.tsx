@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { ScrollReveal } from '@/components/ui/ScrollReveal';
+import { sectionNumber } from '@/lib/sections';
 
 export function TempatSakralSection() {
   return (
@@ -13,7 +14,7 @@ export function TempatSakralSection() {
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
                 <div className="space-y-2">
                   <span className="text-xs font-mono uppercase tracking-[0.25em] text-[#C5A059] font-bold block">
-                    BAB III // MONUMEN KEABADIAN &amp; RUANG SAKRAL
+                    [ ARSIP // {sectionNumber('monumen')} ] — MONUMEN KEABADIAN &amp; RUANG SAKRAL
                   </span>
                   <h2 className="font-editorial text-3xl sm:text-4xl lg:text-5xl font-bold text-[#F4EFE6] leading-[1.05]">
                     Di sini, <br />

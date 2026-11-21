@@ -21,6 +21,7 @@ import {
 import { ManifestationModal } from '@/components/ui/ManifestationModal';
 import { getTarotImagePath } from '@/components/ui/WayangVectors';
 import { NavbarSearchBar, MobileSearchModal } from './NavbarSearchBar';
+import { NAV_SECTIONS } from '@/lib/sections';
 
 interface DrawnManifestationState {
   characterSlug: string;
@@ -29,28 +30,34 @@ interface DrawnManifestationState {
   localDate?: string;
 }
 
-// Primary Navigation Links matching hero architecture & mobile icon dock
-export const PRIMARY_NAV_LINKS = [
-  { sectionId: 'beranda', label: 'Beranda', shortLabel: 'Beranda', icon: Home },
-  { sectionId: 'sejarah', label: 'Sejarah', shortLabel: 'Sejarah', icon: BookOpen },
-  { sectionId: 'tokoh', label: 'Tokoh', shortLabel: 'Tokoh', icon: Users },
-  { sectionId: 'budaya', label: 'Budaya', shortLabel: 'Budaya', icon: Layers },
-  { sectionId: 'kuliner', label: 'Kuliner', shortLabel: 'Kuliner', icon: Utensils },
-  { sectionId: 'monumen', label: 'Tempat Sakral', shortLabel: 'Sakral', icon: Landmark },
-] as const;
+// Nav links are derived from the shared section config (src/lib/sections.ts)
+const NAV_ICONS = {
+  beranda: Home,
+  sejarah: BookOpen,
+  tokoh: Users,
+  budaya: Layers,
+  oracle: Sparkles,
+  kuliner: Utensils,
+  monumen: Landmark,
+  photobooth: Camera,
+} as const;
 
-export const ALL_MOBILE_NAV_LINKS = [
-  { sectionId: 'beranda', label: 'Beranda (Pameran)', icon: Home },
-  { sectionId: 'sejarah', label: 'Sejarah Jawa Tengah', icon: BookOpen },
-  { sectionId: 'tokoh', label: 'Tokoh & Pahlawan', icon: Users },
-  { sectionId: 'budaya', label: 'Budaya & Wayangpedia', icon: Layers },
-  { sectionId: 'kuliner', label: 'Khazanah Kuliner Jawa', icon: Utensils },
-  { sectionId: 'monumen', label: 'Tempat Sakral & Candi', icon: Landmark },
-  { sectionId: 'family-tree', label: 'Silsilah Purwa', icon: GitFork },
-  { sectionId: 'ragam-rupa', label: 'Ragam Rupa Wayang', icon: Layers },
-  { sectionId: 'oracle', label: 'Javanese Oracle (Weton)', icon: Sparkles },
-  { sectionId: 'photobooth', label: 'Web Photobooth 4-Cut', icon: Camera },
-];
+export const PRIMARY_NAV_LINKS = NAV_SECTIONS.filter((s) => 'primary' in s).map((s) => ({
+  sectionId: s.id,
+  label: s.label,
+  shortLabel: s.shortLabel,
+  icon: NAV_ICONS[s.id],
+}));
+
+export const ALL_MOBILE_NAV_LINKS = NAV_SECTIONS.flatMap((s) => [
+  { sectionId: s.id as string, label: s.mobileLabel as string, icon: NAV_ICONS[s.id] },
+  ...(s.id === 'budaya'
+    ? [
+        { sectionId: 'family-tree', label: 'Silsilah Purwa', icon: GitFork },
+        { sectionId: 'ragam-rupa', label: 'Ragam Rupa Wayang', icon: Layers },
+      ]
+    : []),
+]);
 
 // Compatibility aliases for hot reloading and external references
 export const primaryNavLinks = PRIMARY_NAV_LINKS;

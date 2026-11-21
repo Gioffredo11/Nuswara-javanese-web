@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { ScrollReveal } from '@/components/ui/ScrollReveal';
+import { sectionNumber } from '@/lib/sections';
 
 export function KulinerSection() {
   return (
@@ -13,7 +14,7 @@ export function KulinerSection() {
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
                 <div className="space-y-2">
                   <span className="text-xs font-mono uppercase tracking-[0.25em] text-[#C5A059] font-bold block">
-                    BAB II // KHAZANAH RASA JAWA TENGAH
+                    [ ARSIP // {sectionNumber('kuliner')} ] — KHAZANAH RASA JAWA TENGAH
                   </span>
                   <h2 className="font-editorial text-3xl sm:text-4xl lg:text-5xl font-bold text-[#F4EFE6] leading-[1.05]">
                     Ingatan yang tinggal <br />

@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { Compass, ChevronUp, ChevronDown } from 'lucide-react';
+import { NAV_SECTIONS, sectionNumber } from '@/lib/sections';
 
 interface SectionItem {
   id: string;
@@ -12,16 +13,13 @@ interface SectionItem {
   route?: string;
 }
 
-const SECTIONS: SectionItem[] = [
-  { id: 'beranda', num: '01', label: 'Beranda', subtitle: 'Pameran Utama' },
-  { id: 'sejarah', num: '02', label: 'Sejarah', subtitle: 'Kronik Peradaban' },
-  { id: 'tokoh', num: '03', label: 'Tokoh', subtitle: 'Ksatria & Pahlawan', route: '/tokoh' },
-  { id: 'budaya', num: '04', label: 'Budaya', subtitle: 'Wayangpedia & Silsilah' },
-  { id: 'kuliner', num: '05', label: 'Kuliner', subtitle: 'Cita Rasa Tradisi', route: '/kuliner' },
-  { id: 'monumen', num: '06', label: 'Tempat Sakral', subtitle: 'Candi & Monumen', route: '/tempat-sakral' },
-  { id: 'oracle', num: '07', label: 'Weton Oracle', subtitle: 'Filsafat Primbon', route: '/oracle' },
-  { id: 'photobooth', num: '08', label: 'Photobooth', subtitle: 'Studio 4-Cut', route: '/photobooth' },
-];
+const SECTIONS: SectionItem[] = NAV_SECTIONS.map((s) => ({
+  id: s.id,
+  num: sectionNumber(s.id),
+  label: s.label,
+  subtitle: s.subtitle,
+  route: 'route' in s ? s.route : undefined,
+}));
 
 export function ScrollProgressSidebar() {
   const pathname = usePathname();

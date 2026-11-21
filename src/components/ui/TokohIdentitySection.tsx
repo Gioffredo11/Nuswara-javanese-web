@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { Link } from '@/components/common/Link';
 import { tokohArticles } from '@/data/tokohArticles';
 import { ArrowRight, BookOpen } from 'lucide-react';
+import { sectionNumber } from '@/lib/sections';
 import { ScrollReveal } from '@/components/ui/ScrollReveal';
 
 const getTokohSubtitle = (slug: string) => {
@@ -46,7 +47,7 @@ export function TokohIdentitySection() {
         <ScrollReveal direction="up" distance={30}>
           <div className="space-y-1.5">
             <span className="text-xs font-mono uppercase tracking-[0.2em] text-[#C5A059] font-medium block">
-              [ ARSIP // 02 ] — WARISAN KETELADANAN BANGSA
+              [ ARSIP // {sectionNumber('tokoh')} ] — WARISAN KETELADANAN BANGSA
             </span>
             <h2 className="font-editorial text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#F4EFE6] leading-[1.05]">
               Mereka meninggalkan jejak.{' '}

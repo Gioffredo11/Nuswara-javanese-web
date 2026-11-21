@@ -23,6 +23,7 @@ import { renderPhotoboothStripCanvas } from '@/components/ui/PhotoboothCanvasRen
 import { PhotoboothStripPreview } from '@/components/ui/PhotoboothStripPreview';
 import { JavaneseViewfinderOverlay } from '@/components/ui/PhotoboothOverlays';
 import { PhotoboothPrintModal } from '@/components/ui/PhotoboothPrintModal';
+import { sectionNumber } from '@/lib/sections';
 
 type FilterType = 'warm' | 'sepia' | 'monochrome';
 type FrameType = FrameId;
@@ -367,7 +368,7 @@ export function PhotoboothClient({ autoStart = false }: { autoStart?: boolean } 
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="space-y-2">
             <span className="text-xs font-mono uppercase tracking-[0.25em] text-[#C5A059] font-bold block">
-              [ BILIK FOTO // 04 ] — ARCHIVAL DARKROOM STUDIO WORKSPACE
+              [ BILIK FOTO // {sectionNumber('photobooth')} ] — ARCHIVAL DARKROOM STUDIO WORKSPACE
             </span>
             <h2 className="text-3xl sm:text-5xl font-royal font-bold text-[#F4EFE6] tracking-tight">
               Bilik Foto Jawa Kontemporer

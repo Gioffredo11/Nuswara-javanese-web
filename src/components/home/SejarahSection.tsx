@@ -5,6 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, BookOpen } from 'lucide-react';
 import { ScrollReveal } from '@/components/ui/ScrollReveal';
+import { sectionNumber } from '@/lib/sections';
 
 const HISTORY_CHAPTERS = [
   {
@@ -73,7 +74,7 @@ export function SejarahSection() {
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
                 <div className="space-y-2">
                   <span className="text-xs font-mono uppercase tracking-[0.25em] text-[#8C6D32] font-bold block">
-                    BAB I // KILAS SEJARAH JAWA TENGAH
+                    [ ARSIP // {sectionNumber('sejarah')} ] — KILAS SEJARAH JAWA TENGAH
                   </span>
                   <h2 className="font-editorial text-3xl sm:text-4xl lg:text-5xl font-bold text-[#1C1814] leading-[1.05]">
                     Berabad-abad cerita, <br />

@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { Shuffle } from 'lucide-react';
 import Image from 'next/image';
 import { getTarotImagePath } from '@/components/ui/WayangVectors';
+import { defaultCharactersSeed } from '@/data/charactersSeed';
 
 export interface TeaserCardItem {
   id: string;
@@ -130,6 +131,11 @@ export const ALL_ARCHETYPES: TeaserCardItem[] = [
   },
 ];
 
+// "N TOKOH" counts archetypes that have a Wayangpedia entry, so it always
+// matches the Wayangpedia filters. Derived from both arrays, never hardcoded.
+const WAYANGPEDIA_SLUGS = new Set(defaultCharactersSeed.map((c) => c.slug));
+export const WAYANGPEDIA_ARCHETYPE_COUNT = ALL_ARCHETYPES.filter((a) => WAYANGPEDIA_SLUGS.has(a.slug)).length;
+
 export function getRandomThreeArchetypes(excludeSlugs: string[] = []): TeaserCardItem[] {
   const pool = ALL_ARCHETYPES.filter((a) => !excludeSlugs.includes(a.slug));
   const shuffled = [...(pool.length >= 3 ? pool : ALL_ARCHETYPES)].sort(() => 0.5 - Math.random());
@@ -220,7 +226,7 @@ interface OracleTeaserCardsProps {
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 text-left border-b border-[#C5A059]/20 pb-3">
         <div className="space-y-1">
           <div className="inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-[#C5A059]">
-            <span>[ ARSIP ARKETIPE // {ALL_ARCHETYPES.length} TOKOH ]</span>
+            <span>[ ARSIP ARKETIPE // {WAYANGPEDIA_ARCHETYPE_COUNT} TOKOH ]</span>
           </div>
           <h3 className="text-xl sm:text-2xl font-royal font-bold text-[#F4EFE6] tracking-tight">
             Siapakah Cerminan Jiwamu?
