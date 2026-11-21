@@ -353,7 +353,7 @@ export function NavbarSearchBar() {
                       <div className="relative w-12 h-7.5 sm:w-13 sm:h-8 rounded-[4px] overflow-hidden bg-black/60 border border-[#C59B53]/20 group-hover:border-[#ECC47E]/45 shrink-0 transition-colors shadow-sm">
                         <Image
                           src={item.image}
-                          alt={item.title}
+                          alt="" aria-hidden="true"
                           fill
                           sizes="52px"
                           className="object-cover"
@@ -532,7 +532,7 @@ export function MobileSearchModal({
                   <div className="relative w-12 h-8 rounded-[4px] overflow-hidden bg-black/60 border border-[#C59B53]/25 group-hover:border-[#ECC47E]/45 shrink-0 shadow-sm">
                     <Image
                       src={item.image}
-                      alt={item.title}
+                      alt="" aria-hidden="true"
                       fill
                       sizes="48px"
                       className="object-cover"

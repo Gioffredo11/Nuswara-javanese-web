@@ -96,9 +96,9 @@ export function TokohIdentitySection() {
                 >
                   <Image
                     src={tokoh.photoUrl}
-                    alt={tokoh.name}
+                    alt="" aria-hidden="true"
                     fill
-                    sizes="44px"
+                    sizes="40px"
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                   <div className="absolute top-0.5 left-0.5 bg-[#0C0A08]/85 px-1 py-0.2 rounded text-[7.5px] font-sans font-medium text-[#C5A059] leading-none">
@@ -149,9 +149,8 @@ export function TokohIdentitySection() {
                     src={activeFigure.photoUrl}
                     alt={activeFigure.name}
                     fill
-                    sizes="(max-width: 1024px) 100vw, 40vw"
+                    sizes="(max-width: 639px) 320px, 384px"
                     className="object-cover group-hover:scale-103 transition-transform duration-700"
-                    priority
                   />
                   {/* Subtle antique framing corners */}
                   <div className="absolute top-2.5 left-2.5 w-3 h-3 border-t-2 border-l-2 border-[#C5A059]/70 pointer-events-none" />

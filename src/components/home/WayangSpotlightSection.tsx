@@ -20,7 +20,7 @@ export function WayangSpotlightSection() {
                   src="/images/editorial/wayang-kelir.jpg"
                   alt="Wayang kulit performance behind illuminated white screen"
                   fill
-                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  sizes="(max-width: 1023px) 100vw, (max-width: 1280px) 48vw, 590px"
                   className="object-cover filter contrast-[1.1]"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0C0A08] via-transparent to-transparent opacity-60" />

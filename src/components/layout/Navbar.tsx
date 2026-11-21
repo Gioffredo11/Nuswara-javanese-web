@@ -544,7 +544,7 @@ export function Navbar() {
                   <div className="relative w-full h-full rounded-[3px] overflow-hidden border border-[#ECC47E]/70 bg-[#0D0B09]">
                     <Image
                       src={getTarotImagePath(drawnManifestation.characterSlug)}
-                      alt={drawnManifestation.characterName}
+                      alt="" aria-hidden="true"
                       fill
                       sizes="34px"
                       className="object-cover object-top transition-transform duration-500 group-hover:scale-115"
@@ -670,7 +670,7 @@ export function Navbar() {
                 <div className="relative w-full h-full rounded-[2px] overflow-hidden border border-[#ECC47E]/70 bg-[#0D0B09]">
                   <Image
                     src={getTarotImagePath(drawnManifestation.characterSlug)}
-                    alt={drawnManifestation.characterName}
+                    alt="" aria-hidden="true"
                     fill
                     sizes="28px"
                     className="object-cover object-top"

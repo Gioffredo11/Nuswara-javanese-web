@@ -145,7 +145,7 @@ export function SejarahSection() {
                       src={currentChapter.image}
                       alt={currentChapter.imageLabel}
                       fill
-                      sizes="(max-width: 1024px) 100vw, 50vw"
+                      sizes="(max-width: 1023px) 100vw, (max-width: 1280px) 48vw, 590px"
                       className="object-cover hover:scale-102 transition-transform duration-700"
                     />
                   </div>

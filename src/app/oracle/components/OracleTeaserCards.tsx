@@ -315,7 +315,6 @@ interface OracleTeaserCardsProps {
                         fill
                         sizes="(max-width: 640px) 96px, 112px"
                         className="object-cover"
-                        priority
                       />
                     </div>
                   </div>
@@ -358,7 +357,6 @@ interface OracleTeaserCardsProps {
                         fill
                         sizes="(max-width: 640px) 112px, 128px"
                         className="object-cover"
-                        priority
                       />
                     </div>
                   </div>

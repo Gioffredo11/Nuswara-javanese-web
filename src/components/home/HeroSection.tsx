@@ -18,7 +18,7 @@ export function HeroSection() {
           <div data-parallax className="absolute inset-0 scale-[1.12] origin-center">
             <Image
               src="/images/editorial/hero-nuswara-reference.jpg"
-              alt="Misty landscape of Mount Merapi and Borobudur temples Central Java with noble Wayang silhouette"
+              alt="" aria-hidden="true"
               fill
               priority
               sizes="100vw"

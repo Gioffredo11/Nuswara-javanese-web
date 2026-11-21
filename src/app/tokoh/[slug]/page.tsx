@@ -379,7 +379,7 @@ export default async function TokohDetailPage({
                       <div className="relative w-12 h-14 rounded-lg overflow-hidden border border-[#C59B53]/40 flex-shrink-0">
                         <Image
                           src={other.photoUrl}
-                          alt={other.name}
+                          alt="" aria-hidden="true"
                           fill
                           sizes="48px"
                           className="object-cover"

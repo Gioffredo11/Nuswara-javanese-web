@@ -326,7 +326,7 @@ export function FamilyTreeClient() {
                             }`}>
                               <Image
                                 src={getTarotImagePath(node.slug)}
-                                alt={node.name}
+                                alt="" aria-hidden="true"
                                 fill
                                 sizes="44px"
                                 className="object-cover"
@@ -398,7 +398,7 @@ export function FamilyTreeClient() {
                             }`}>
                               <Image
                                 src={getTarotImagePath(node.slug)}
-                                alt={node.name}
+                                alt="" aria-hidden="true"
                                 fill
                                 sizes="44px"
                                 className="object-cover"
@@ -470,7 +470,7 @@ export function FamilyTreeClient() {
                             }`}>
                               <Image
                                 src={getTarotImagePath(node.slug)}
-                                alt={node.name}
+                                alt="" aria-hidden="true"
                                 fill
                                 sizes="44px"
                                 className="object-cover"

@@ -335,7 +335,7 @@ export function TempatSakralExplorer({ articles }: TempatSakralExplorerProps) {
                     src={article.heroImage}
                     alt={article.heroImageAlt}
                     fill
-                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                    sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, (max-width: 1280px) 33vw, 384px"
                     className="object-cover group-hover:scale-104 transition-transform duration-700"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0D0C0A]/80 via-transparent to-transparent opacity-60" />

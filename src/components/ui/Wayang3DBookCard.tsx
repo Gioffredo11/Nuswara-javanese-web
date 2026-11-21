@@ -143,7 +143,7 @@ export function Wayang3DBookCard({ character, forceOpen = false }: Wayang3DBookC
           src={getTarotImagePath(character.slug)}
           alt={character.name}
           fill
-          sizes="128px"
+          sizes="(max-width: 639px) 112px, 128px"
           className="object-cover"
         />
       </div>

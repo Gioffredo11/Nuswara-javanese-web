@@ -42,7 +42,7 @@ export function TempatSakralSection() {
                     src="/images/editorial/monumen-borobudur.jpg"
                     alt="Sunrise over Borobudur stupas, Central Java — UNESCO World Heritage"
                     fill
-                    sizes="(max-width: 1024px) 100vw, 60vw"
+                    sizes="(max-width: 1023px) 100vw, (max-width: 1280px) 55vw, 690px"
                     className="object-cover group-hover:scale-103 transition-transform duration-700"
                     priority={false}
                   />
