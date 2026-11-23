@@ -1,9 +1,11 @@
 'use client';
 
-import React from 'react';
+import React, { useSyncExternalStore } from 'react';
 import { Download, Share2, Check, RefreshCw, ExternalLink } from 'lucide-react';
 import { Link } from '@/components/common/Link';
 import { WayangFigureBySlug } from '@/components/ui/WayangVectors';
+
+const emptySubscribe = () => () => {};
 
 export interface OracleResultData {
   visitorName: string;
@@ -54,6 +56,12 @@ export function ResultCard({
   copied,
   onReset,
 }: ResultCardProps) {
+  const origin = useSyncExternalStore(
+    emptySubscribe,
+    () => window.location.origin,
+    () => ''
+  );
+
   return (
     <div className="w-full max-w-xl mx-auto space-y-6 animate-in fade-in zoom-in-95 duration-500">
       {/* 2:3 ASPECT RATIO JAVANESE TAROT CARD */}
@@ -163,7 +171,7 @@ export function ResultCard({
           {/* Tombol Bagikan ke WhatsApp */}
           <a
             href={`https://api.whatsapp.com/send?text=${encodeURIComponent(
-              `Hasil Ramalan Oracle Weton Jawa (NUSWARA):\n\nNama: ${result.visitorName}\nWeton: ${result.wetonName || `${result.hari} ${result.pasaran}`} (Neptu ${result.totalNeptu})\nArketipe Wayang: ${result.character.name} ("${result.character.title}")\n\nCek wetonmu di NUSWARA:\n${typeof window !== 'undefined' ? window.location.origin + (result.shareCode ? `/share/${result.shareCode}` : '/#oracle') : ''}`
+              `Hasil Ramalan Oracle Weton Jawa (NUSWARA):\n\nNama: ${result.visitorName}\nWeton: ${result.wetonName || `${result.hari} ${result.pasaran}`} (Neptu ${result.totalNeptu})\nArketipe Wayang: ${result.character.name} ("${result.character.title}")\n\nCek wetonmu di NUSWARA:\n${origin ? origin + (result.shareCode ? `/share/${result.shareCode}` : '/#oracle') : ''}`
             )}`}
             target="_blank"
             rel="noopener noreferrer"

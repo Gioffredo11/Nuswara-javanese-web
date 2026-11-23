@@ -63,6 +63,9 @@ export const ALL_MOBILE_NAV_LINKS = NAV_SECTIONS.flatMap((s) => [
 export const primaryNavLinks = PRIMARY_NAV_LINKS;
 export const allMobileNavLinks = ALL_MOBILE_NAV_LINKS;
 
+const prefersReducedMotion = () =>
+  typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 export function Navbar() {
   const primaryNavLinks = PRIMARY_NAV_LINKS;
   const allMobileNavLinks = ALL_MOBILE_NAV_LINKS;
@@ -374,7 +377,7 @@ export function Navbar() {
           }
           const distance = prev.opacity === 0 ? 0 : Math.abs(nextLeft - prev.left);
           const duration =
-            prev.opacity === 0 ? 0 : Math.min(620, Math.max(380, 320 + Math.round(distance * 0.75)));
+            prev.opacity === 0 || prefersReducedMotion() ? 0 : Math.min(620, Math.max(380, 320 + Math.round(distance * 0.75)));
           return { left: nextLeft, width: nextWidth, height: nextHeight, opacity: 1, duration };
         });
       } else {
@@ -404,7 +407,7 @@ export function Navbar() {
           }
           const distance = prev.opacity === 0 ? 0 : Math.abs(nextLeft - prev.left);
           const duration =
-            prev.opacity === 0 ? 0 : Math.min(620, Math.max(380, 320 + Math.round(distance * 0.75)));
+            prev.opacity === 0 || prefersReducedMotion() ? 0 : Math.min(620, Math.max(380, 320 + Math.round(distance * 0.75)));
           return { left: nextLeft, width: nextWidth, height: nextHeight, opacity: 1, duration };
         });
       } else {
@@ -486,15 +489,8 @@ export function Navbar() {
                   transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)',
                 }}
               >
-                {/* Luminous Liquid Glass Core with Warm Amber Glow Shadow */}
-                <div className="relative w-full h-full rounded-full bg-gradient-to-b from-[#F5DE9B]/35 via-[#C59B53]/25 to-[#7E5718]/40 border border-[#ECC47E]/65 backdrop-blur-md shadow-[0_0_18px_rgba(236,196,126,0.45),inset_0_1px_1.5px_rgba(255,245,220,0.65)] overflow-hidden">
-                  {/* Top Specular Sheen (Curved Glass Highlight) */}
-                  <div className="absolute inset-x-2 top-0.5 h-[42%] rounded-t-full bg-gradient-to-b from-white/35 to-transparent pointer-events-none" />
-                  {/* Ambient Amber Core */}
-                  <div className="absolute inset-0 bg-radial from-[#ECC47E]/20 to-transparent pointer-events-none" />
-                </div>
-                {/* Ambient gold glow bloom behind the active pill */}
-                <div className="absolute -inset-1 rounded-full bg-[#ECC47E]/25 blur-sm pointer-events-none -z-10" />
+                {/* Solid Matte Gold Active Pill */}
+                <div className="w-full h-full rounded-full bg-[#C5A059] border border-[#8C6D32]" />
               </div>
 
               {PRIMARY_NAV_LINKS.map((item) => {
@@ -506,10 +502,11 @@ export function Navbar() {
                       desktopItemRefs.current[item.sectionId] = el;
                     }}
                     type="button"
+                    aria-current={active ? 'true' : undefined}
                     onClick={() => handleNavClick(item.sectionId)}
-                    className={`relative z-10 px-4 py-1.5 rounded-full text-xs xl:text-sm tracking-wide transition-colors duration-300 cursor-pointer font-sans whitespace-nowrap select-none ${
+                    className={`relative z-10 inline-flex items-center justify-center h-8 px-4 rounded-full text-xs xl:text-[13px] leading-none tracking-wide transition-colors duration-300 cursor-pointer font-sans whitespace-nowrap select-none ${
                       active
-                        ? 'text-[#FFF2DC] font-semibold drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)]'
+                        ? 'text-[#0C0A08] font-semibold'
                         : 'text-[#B9B0A3] hover:text-[#F0E6D4]'
                     }`}
                   >
@@ -594,12 +591,8 @@ export function Navbar() {
                 transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)',
               }}
             >
-              {/* Luminous Liquid Glass Core */}
-              <div className="relative w-full h-full rounded-full bg-gradient-to-b from-[#F5DE9B]/35 via-[#C59B53]/25 to-[#7E5718]/40 border border-[#ECC47E]/65 backdrop-blur-md shadow-[0_0_15px_rgba(236,196,126,0.45),inset_0_1px_1.5px_rgba(255,245,220,0.65)] overflow-hidden">
-                <div className="absolute inset-x-1.5 top-0.5 h-[40%] rounded-t-full bg-gradient-to-b from-white/35 to-transparent pointer-events-none" />
-                <div className="absolute inset-0 bg-radial from-[#ECC47E]/20 to-transparent pointer-events-none" />
-              </div>
-              <div className="absolute -inset-0.5 rounded-full bg-[#ECC47E]/20 blur-xs pointer-events-none -z-10" />
+              {/* Solid Matte Gold Active Pill */}
+              <div className="w-full h-full rounded-full bg-[#C5A059] border border-[#8C6D32]" />
             </div>
 
             {PRIMARY_NAV_LINKS.map((item) => {
@@ -612,17 +605,18 @@ export function Navbar() {
                     mobileItemRefs.current[item.sectionId] = el;
                   }}
                   type="button"
+                  aria-current={active ? 'true' : undefined}
                   onClick={() => handleNavClick(item.sectionId)}
-                  className={`relative z-10 flex flex-col items-center justify-center flex-1 py-1 px-0.5 rounded-full text-center transition-colors duration-300 cursor-pointer select-none ${
+                  className={`relative z-10 flex flex-col items-center justify-center flex-1 py-1.5 px-1 rounded-full text-center transition-colors duration-300 cursor-pointer select-none ${
                     active
-                      ? 'text-[#FFF2DC] font-semibold drop-shadow-[0_1px_3px_rgba(0,0,0,0.7)]'
+                      ? 'text-[#0C0A08] font-semibold'
                       : 'text-[#8C8275] hover:text-[#ECC47E]'
                   }`}
                   aria-label={item.label}
                 >
                   <Icon
                     className={`w-3.5 h-3.5 mb-0.5 transition-transform duration-300 ${
-                      active ? 'scale-110 text-[#ECC47E]' : 'text-[#8C8275]'
+                      active ? 'scale-110 text-[#0C0A08]' : 'text-[#8C8275]'
                     }`}
                   />
                   <span className="text-[8.5px] sm:text-[9.5px] font-sans font-medium tracking-tight leading-none whitespace-nowrap">

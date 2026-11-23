@@ -4,6 +4,7 @@ import React, { useEffect, useState, useCallback, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { X, Sparkles } from 'lucide-react';
 import { ManifestationClient } from '@/app/manifestation/ManifestationClient';
+import { useFocusTrap } from './useFocusTrap';
 
 interface ManifestationModalProps {
   isOpen: boolean;
@@ -15,6 +16,8 @@ export function ManifestationModal({ isOpen, onClose }: ManifestationModalProps)
   const [shouldRender, setShouldRender] = useState(isOpen);
   const [isClosing, setIsClosing] = useState(false);
   const closeTimerRef = useRef<NodeJS.Timeout | null>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useFocusTrap(shouldRender && mounted && !isClosing, dialogRef);
 
   useEffect(() => {
     setMounted(true);
@@ -87,6 +90,8 @@ export function ManifestationModal({ isOpen, onClose }: ManifestationModalProps)
 
   const modalContent = (
     <div
+      ref={dialogRef}
+      tabIndex={-1}
       role="dialog"
       aria-modal="true"
       aria-labelledby="manifestation-modal-title"

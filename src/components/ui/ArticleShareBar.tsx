@@ -1,7 +1,9 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useSyncExternalStore } from 'react';
 import { Share2, Check, Copy } from 'lucide-react';
+
+const emptySubscribe = () => () => {};
 
 interface ArticleShareBarProps {
   title: string;
@@ -53,7 +55,11 @@ export function ArticleShareBar({
     }
   };
 
-  const url = typeof window !== 'undefined' ? window.location.href : '';
+  const url = useSyncExternalStore(
+    emptySubscribe,
+    () => window.location.href,
+    () => ''
+  );
   const waText = encodeURIComponent(
     `*${title}* ${categoryLabel ? `(${categoryLabel})` : ''}\n\n${summary ? summary + '\n\n' : ''}Baca selengkapnya di NUSWARA:\n${url}`
   );
