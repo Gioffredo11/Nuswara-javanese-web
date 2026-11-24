@@ -42,7 +42,7 @@ const AI_EXAMPLE_PROMPTS = [
 ];
 
 /**
- * YouTube-style search dropdown with AI semantic description matching for desktop navbar
+ * YouTube-style search dropdown with smart semantic description matching for desktop navbar
  */
 export function NavbarSearchBar() {
   const router = useRouter();
@@ -56,7 +56,7 @@ export function NavbarSearchBar() {
 
   const searchIndex = useSmartSearchIndex();
 
-  // AI semantic + fuzzy search results
+  // Smart semantic + fuzzy search results
   const searchResults = useMemo(() => {
     if (!query.trim()) return [];
     return smartSearch(searchIndex, query).slice(0, 8);
@@ -207,7 +207,7 @@ export function NavbarSearchBar() {
         )}
       </div>
 
-      {/* YouTube-Style Autocomplete Floating Dropdown with AI Context */}
+      {/* YouTube-Style Autocomplete Floating Dropdown with Smart Context */}
       <div
         inert={!isOpen ? true : undefined}
         aria-hidden={!isOpen}
@@ -217,13 +217,13 @@ export function NavbarSearchBar() {
             : 'opacity-0 -translate-y-2 scale-[0.96] pointer-events-none invisible'
         }`}
       >
-        {/* AI Smart Hint Strip */}
+        {/* Smart Hint Strip */}
         <div className="px-3 pb-1.5 mb-1 border-b border-[#C59B53]/15 flex items-center justify-between gap-2">
           <div className="flex items-center gap-1.5 text-[10px] font-mono text-[#C59B53]">
             <Sparkles className="w-3 h-3 text-[#ECC47E] shrink-0" />
             <span>
               {query.trim()
-                ? `AI Pencarian Pintar (${displayedItems.length} cocok)`
+                ? `Pencarian Pintar (${displayedItems.length} cocok)`
                 : 'Lupa namanya? Ketik ciri atau deskripsinya'}
             </span>
           </div>
@@ -335,7 +335,7 @@ export function NavbarSearchBar() {
 }
 
 /**
- * YouTube-style Mobile Search Modal with AI semantic description matching
+ * YouTube-style Mobile Search Modal with smart semantic description matching
  */
 export function MobileSearchModal({
   isOpen,
@@ -438,13 +438,13 @@ export function MobileSearchModal({
           </button>
         </div>
 
-        {/* AI Smart Hint & Clickable Examples when empty */}
+        {/* Smart Hint & Clickable Examples when empty */}
         <div className="pt-2 pb-1.5 border-b border-[#C59B53]/15 space-y-1.5">
           <div className="flex items-center gap-1.5 text-[10px] font-mono text-[#C59B53] px-1">
             <Sparkles className="w-3 h-3 text-[#ECC47E] shrink-0" />
             <span>
               {query.trim()
-                ? `AI Pencarian Pintar (${displayedItems.length} cocok)`
+                ? `Pencarian Pintar (${displayedItems.length} cocok)`
                 : 'Lupa namanya? Ketik saja deskripsi atau ciri yang kamu ingat'}
             </span>
           </div>

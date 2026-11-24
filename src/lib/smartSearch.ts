@@ -553,7 +553,7 @@ export function useSmartSearchIndex(): SmartSearchItem[] {
 }
 
 /**
- * AI-style semantic + fuzzy search. Ranks exact names first, then matches natural
+ * Semantic + fuzzy search. Ranks exact names first, then matches natural
  * descriptions ("candi mirip piramida", "gorengan tempe tipis", "wayang bisa terbang"),
  * synonyms, stems, and typos, returning the best explanatory snippet for each result.
  */
