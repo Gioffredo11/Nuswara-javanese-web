@@ -175,7 +175,7 @@ export function WayangpediaClient({
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-y-12 gap-x-8 py-4">
+        <div className="grid grid-cols-2 xl:grid-cols-3 gap-x-3 gap-y-7 sm:gap-x-6 sm:gap-y-10 md:gap-x-8 md:gap-y-12 py-4">
           {filteredCharacters.map((char) => (
             <Wayang3DBookCard key={char.id} character={char} />
           ))}

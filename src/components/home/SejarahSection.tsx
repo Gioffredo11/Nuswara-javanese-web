@@ -5,14 +5,12 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, BookOpen } from 'lucide-react';
 import { ScrollReveal } from '@/components/ui/ScrollReveal';
-import { sectionNumber } from '@/lib/sections';
 
 const HISTORY_CHAPTERS = [
   {
     id: 1,
     chronology: '01. Kerajaan Mataram Kuno',
     period: 'Abad VIII — X M',
-    chapterTag: 'BABAK 01 // MATARAM KUNO',
     title: 'Era Keagungan Candi & Pemujaan Semesta',
     image: '/images/editorial/candi-relief.jpg',
     catalogNo: '0824-BDR',
@@ -29,7 +27,6 @@ const HISTORY_CHAPTERS = [
     id: 2,
     chronology: '02. Kesultanan Islam',
     period: 'Abad XV — XVII M',
-    chapterTag: 'BABAK 02 // KESULTANAN ISLAM',
     title: 'Akulturasi Wayang Kulit & Tembang Macapat',
     image: '/images/editorial/monumen-demak.jpg',
     catalogNo: '1479-DMK',
@@ -46,7 +43,6 @@ const HISTORY_CHAPTERS = [
     id: 3,
     chronology: '03. Ksatria Modern',
     period: 'Abad XIX — XXI M',
-    chapterTag: 'BABAK 03 // KSATRIA MODERN',
     title: 'Ksatria Modern: Literasi, Pendidikan, & Kelestarian',
     image: '/images/editorial/tokoh-kartini.jpg',
     catalogNo: '1879-KRT',
@@ -69,65 +65,49 @@ export function SejarahSection() {
       <section id="sejarah" className="bg-[#F3EFE6] text-[#1C1814] py-20 sm:py-24 scroll-mt-20 border-b border-[#1C1814]/15">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Full-width Section Header */}
-          <div className="border-b border-[#1C1814]/15 pb-8 mb-12">
+          <div className="border-b border-[#1C1814]/15 pb-8 mb-10">
             <ScrollReveal direction="up" distance={30}>
-              <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-                <div className="space-y-2">
-                  <span className="text-xs font-mono uppercase tracking-[0.25em] text-[#8C6D32] font-bold block">
-                    [ ARSIP // {sectionNumber('sejarah')} ] — KILAS SEJARAH JAWA TENGAH
-                  </span>
-                  <h2 className="font-editorial text-3xl sm:text-4xl lg:text-5xl font-bold text-[#1C1814] leading-[1.05]">
-                    Berabad-abad cerita, <br />
-                    <span className="italic font-normal text-[#8C6D32]">satu tanah yang sama.</span>
-                  </h2>
-                </div>
-                <p className="text-sm text-[#574F44] leading-relaxed font-sans max-w-md">
-                  Dari dataran vulkanik Dieng hingga keraton Surakarta, Jawa Tengah menjadi episentrum bertemunya spiritualitas Hindu-Buddha, kearifan animisme purba, dan peradaban Islam Nusantara.
-                </p>
-              </div>
+              <h2 className="font-editorial text-3xl sm:text-4xl lg:text-5xl font-bold text-[#1C1814] leading-[1.05]">
+                Berabad-abad cerita, <br />
+                <span className="italic font-normal text-[#8C6D32]">satu tanah yang sama.</span>
+              </h2>
             </ScrollReveal>
           </div>
 
-          {/* Chronology Navigation Tabs (Horizontal Stepper) */}
+          {/* Chronology Navigation Tabs (Editorial Pill Selector) */}
           <ScrollReveal direction="up" distance={20} delay={50}>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mb-10 border border-[#1C1814]/15 p-2 bg-[#EAE3D5]/60 rounded-2xl">
-              {HISTORY_CHAPTERS.map((ch, idx) => {
+            <div
+              role="tablist"
+              aria-label="Pilih era sejarah Jawa Tengah"
+              className="flex flex-wrap items-center gap-2.5 mb-10"
+            >
+              {HISTORY_CHAPTERS.map((ch) => {
                 const isActive = ch.id === activeHistoryChapter;
                 return (
                   <button
                     key={ch.id}
                     type="button"
+                    role="tab"
+                    aria-selected={isActive}
                     onClick={() => setActiveHistoryChapter(ch.id)}
-                    className={`flex items-center gap-3.5 px-4 py-3 rounded-xl text-left transition-all duration-300 cursor-pointer border ${
+                    className={`inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full text-left transition-all duration-200 cursor-pointer border ${
                       isActive
-                        ? 'bg-[#F3EFE6] border-[#8C6D32]/50 shadow-sm text-[#1C1814]'
-                        : 'border-transparent text-[#574F44] hover:bg-[#EAE3D5] hover:text-[#1C1814]'
+                        ? 'bg-[#1C1814] border-[#1C1814] text-[#F3EFE6] shadow-md'
+                        : 'bg-[#EAE3D5]/75 border-[#1C1814]/15 text-[#574F44] hover:border-[#8C6D32]/60 hover:bg-[#EAE3D5] hover:text-[#1C1814]'
                     }`}
                   >
+                    <span className="text-xs sm:text-sm font-royal font-semibold whitespace-nowrap">
+                      {ch.chronology.replace(/^\d+\.\s*/, '')}
+                    </span>
                     <span
-                      className={`w-8 h-8 rounded-lg flex items-center justify-center font-mono text-xs font-bold shrink-0 transition-colors ${
+                      className={`text-[10px] font-mono px-2 py-0.5 rounded-full whitespace-nowrap ${
                         isActive
-                          ? 'bg-[#8C6D32] text-[#F3EFE6]'
-                          : 'bg-[#1C1814]/10 text-[#574F44]'
+                          ? 'bg-[#C5A059]/20 text-[#ECC47E]'
+                          : 'bg-[#1C1814]/8 text-[#8C6D32]'
                       }`}
                     >
-                      0{idx + 1}
+                      {ch.period}
                     </span>
-                    <div className="min-w-0 flex-1">
-                      <span
-                        className={`text-xs sm:text-sm font-royal font-bold block truncate ${
-                          isActive ? 'text-[#1C1814]' : 'text-[#574F44]'
-                        }`}
-                      >
-                        {ch.chronology.replace(/^\d+\.\s*/, '')}
-                      </span>
-                      <span className="text-[10px] font-mono text-[#8C6D32] block truncate">
-                        {ch.period}
-                      </span>
-                    </div>
-                    {isActive && (
-                      <span className="w-2 h-2 rounded-full bg-[#8C6D32] shrink-0" />
-                    )}
                   </button>
                 );
               })}
@@ -165,10 +145,7 @@ export function SejarahSection() {
             <div className="lg:col-span-6 space-y-6">
               <ScrollReveal direction="up" distance={30} delay={150}>
                 <div>
-                  <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#8C6D32] font-bold block">
-                    {currentChapter.chapterTag}
-                  </span>
-                  <h3 className="font-editorial text-2xl sm:text-3xl lg:text-4xl font-bold text-[#1C1814] leading-tight mt-1.5">
+                  <h3 className="font-editorial text-2xl sm:text-3xl lg:text-4xl font-bold text-[#1C1814] leading-tight">
                     {currentChapter.title}
                   </h3>
                 </div>

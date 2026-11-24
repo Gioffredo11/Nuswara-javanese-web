@@ -2,7 +2,6 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { ScrollReveal } from '@/components/ui/ScrollReveal';
-import { sectionNumber } from '@/lib/sections';
 
 export function TempatSakralSection() {
   return (
@@ -11,20 +10,10 @@ export function TempatSakralSection() {
           {/* Section Header */}
           <div className="border-b border-[#C5A059]/20 pb-8">
             <ScrollReveal direction="up" distance={30}>
-              <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-                <div className="space-y-2">
-                  <span className="text-xs font-mono uppercase tracking-[0.25em] text-[#C5A059] font-bold block">
-                    [ ARSIP // {sectionNumber('monumen')} ] — MONUMEN KEABADIAN &amp; RUANG SAKRAL
-                  </span>
-                  <h2 className="font-editorial text-3xl sm:text-4xl lg:text-5xl font-bold text-[#F4EFE6] leading-[1.05]">
-                    Di sini, <br />
-                    <span className="italic font-normal text-gold-gradient">waktu terasa hening.</span>
-                  </h2>
-                </div>
-                <p className="text-sm text-[#A89F91] leading-relaxed font-sans max-w-md">
-                  Mahakarya arsitektur batu andesit purba yang berdiri tegak menantang abad, mengabadikan renungan batin serta kosmologi spiritual tertinggi di tanah Jawa.
-                </p>
-              </div>
+              <h2 className="font-editorial text-3xl sm:text-4xl lg:text-5xl font-bold text-[#F4EFE6] leading-[1.05]">
+                Di sini, <br />
+                <span className="italic font-normal text-gold-gradient">waktu terasa hening.</span>
+              </h2>
             </ScrollReveal>
           </div>
 

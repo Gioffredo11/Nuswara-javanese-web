@@ -3,7 +3,6 @@
 import { HeroSection } from '@/components/home/HeroSection';
 import { SejarahSection } from '@/components/home/SejarahSection';
 import { TokohSection } from '@/components/home/TokohSection';
-import { WayangSpotlightSection } from '@/components/home/WayangSpotlightSection';
 import { WayangpediaSection } from '@/components/home/WayangpediaSection';
 import { FamilyTreeSection } from '@/components/home/FamilyTreeSection';
 import { OracleSection } from '@/components/home/OracleSection';
@@ -25,7 +24,6 @@ export function HomePage({ defaultSection }: HomePageProps = {}) {
       <HeroSection />
       <SejarahSection />
       <TokohSection />
-      <WayangSpotlightSection />
       <WayangpediaSection />
       <FamilyTreeSection />
       <OracleSection />

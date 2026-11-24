@@ -347,3 +347,37 @@
     transform: none !important;
   }
 }
+
+/* Compact 2-column mobile book sizing (< 640px) */
+@media (max-width: 639px) {
+  .wayang-book-stage {
+    perspective: 1200px;
+    min-height: 232px;
+    padding: 0.5rem 0.25rem;
+  }
+
+  .wayang-book {
+    width: 140px;
+    height: 206px;
+    --book-depth: 20px;
+  }
+
+  .wayang-book[data-open="false"] {
+    transform: rotateY(-18deg) rotateX(5deg);
+  }
+
+  .wayang-book-spine {
+    font-size: 7.5px;
+    letter-spacing: 0.1em;
+  }
+
+  .wayang-book-shadow {
+    filter: blur(12px);
+    transform: translate3d(10px, 18px, -30px);
+  }
+
+  .wayang-cover-face,
+  .wayang-title-page {
+    padding: 0.65rem 0.55rem;
+  }
+}

@@ -2,7 +2,6 @@
 
 import Image from 'next/image';
 import { ArrowRight } from 'lucide-react';
-import { GoldenDustMotes } from '@/components/ui/WayangVectors';
 import { ScrollReveal } from '@/components/ui/ScrollReveal';
 import { useInkRipple } from '@/components/ui/useInkRipple';
 import { ParallaxHero } from '@/components/ui/ParallaxHero';
@@ -28,9 +27,6 @@ export function HeroSection() {
             <div className="absolute inset-0 bg-gradient-to-t from-[#0C0A08] via-transparent to-[#0C0A08]/50 pointer-events-none" />
           </div>
         </ParallaxHero>
-
-        {/* Ambient Golden Sparks & Floating Dust Motes */}
-        <GoldenDustMotes className="absolute inset-0 pointer-events-none z-10 opacity-50 animate-dust-particle-1" />
 
         {/* Left: Asymmetrical Editorial Typography */}
         <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 relative z-20 w-full my-auto py-12 lg:py-16">

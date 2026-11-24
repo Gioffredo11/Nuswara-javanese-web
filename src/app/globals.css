@@ -42,10 +42,10 @@
     --status-info: #1D4ED8;
 
     /* Font Stacks — Modern Sans-Serif System: Poppins (Headings/Display) + Plus Jakarta Sans (Body/UI) */
-    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-sans: var(--font-plus-jakarta), 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     --font-serif: var(--font-poppins), 'Poppins', sans-serif;
     --font-editorial: var(--font-poppins), 'Poppins', sans-serif;
-    --font-mono: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: var(--font-plus-jakarta), 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     --font-cinzel: var(--font-poppins), 'Poppins', sans-serif;
     --font-cormorant: var(--font-poppins), 'Poppins', sans-serif;
     --font-aksara: 'Tuladha Jejeg', 'Noto Sans Javanese', 'Aturra Web', 'Javanese Text', sans-serif;
@@ -135,9 +135,9 @@
   --color-terracotta:      var(--terracotta);
 
   /* Modern Sans-Serif System in Tailwind v4 utilities: Poppins (Headings) + Plus Jakarta Sans (Body/UI) */
-  --font-sans:             var(--font-sans), 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-sans:             var(--font-plus-jakarta), 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --font-serif:            var(--font-poppins), 'Poppins', sans-serif;
-  --font-mono:             var(--font-sans), 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono:             var(--font-plus-jakarta), 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
 
   /* Tamed weight scale: softens thick geometric bold to refined weights */
   --font-weight-bold:      500;
@@ -180,7 +180,7 @@ strong, b {
 }
 
 .font-sans-modern {
-  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  font-family: var(--font-plus-jakarta), 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
 }
 
 .text-gold-gradient {

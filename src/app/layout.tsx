@@ -18,7 +18,7 @@ const poppins = Poppins({
 // Core Body, UI, & Label Font: Plus Jakarta Sans (Modern authentic Indonesian geometric sans)
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
-  variable: '--font-sans',
+  variable: '--font-plus-jakarta',
   display: 'swap',
 });
 

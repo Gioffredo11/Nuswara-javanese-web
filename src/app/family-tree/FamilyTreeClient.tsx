@@ -3,7 +3,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from '@/components/common/Link';
 import Image from 'next/image';
-import { sectionNumber } from '@/lib/sections';
 import { getTarotImagePath, GununganSvg } from '@/components/ui/WayangVectors';
 import {
   GitFork,
@@ -228,9 +227,6 @@ export function FamilyTreeClient() {
       {/* Header Editorial */}
       <div className="flex flex-col md:flex-row md:items-end justify-between mb-6 gap-4 border-b border-[#C5A059]/20 pb-5">
         <div className="space-y-1">
-          <span className="text-xs font-mono uppercase tracking-[0.25em] text-[#C5A059] font-bold block">
-            [ SILSILAH // {sectionNumber('family-tree')} ] — MAHABHARATA JAWA PURWA
-          </span>
           <h2 className="text-2xl sm:text-3xl font-royal font-bold text-[#F4EFE6] tracking-tight">
             Silsilah Wayang Interaktif
           </h2>

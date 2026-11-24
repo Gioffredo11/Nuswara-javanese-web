@@ -71,9 +71,6 @@ export function OracleForm({
         {/* Form Title & Randomizer Action */}
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 border-b border-[#C5A059]/20 pb-4">
           <div className="text-left space-y-1">
-            <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#C5A059] font-bold block">
-              [ LEMBAR ARSIP PRIMBON ]
-            </span>
             <h4 className="text-lg font-royal font-bold text-[#F4EFE6]">
               Masukkan Data Kelahiran
             </h4>

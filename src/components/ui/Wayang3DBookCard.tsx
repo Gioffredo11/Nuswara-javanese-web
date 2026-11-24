@@ -138,12 +138,12 @@ export function Wayang3DBookCard({ character, forceOpen = false }: Wayang3DBookC
   // Render character artwork
   const renderVector = (_className = 'h-32 w-auto', _color = 'currentColor') => {
     return (
-      <div className="relative aspect-[2/3] w-28 sm:w-32 rounded-xl overflow-hidden border border-[#D4AF37]/50 shadow-xl bg-black/40">
+      <div className="relative aspect-[2/3] w-16 sm:w-28 md:w-32 rounded-lg sm:rounded-xl overflow-hidden border border-[#D4AF37]/50 shadow-xl bg-black/40">
         <Image
           src={getTarotImagePath(character.slug)}
           alt={character.name}
           fill
-          sizes="(max-width: 639px) 112px, 128px"
+          sizes="(max-width: 639px) 64px, (max-width: 767px) 112px, 128px"
           className="object-cover"
         />
       </div>
@@ -206,7 +206,7 @@ export function Wayang3DBookCard({ character, forceOpen = false }: Wayang3DBookC
               </div>
 
               {/* Character Silhouette Frame */}
-              <div className="my-2 flex items-center justify-center h-28 bg-amber-50/70 rounded border border-amber-900/15 overflow-hidden">
+              <div className="my-1 sm:my-2 flex items-center justify-center h-20 sm:h-28 bg-amber-50/70 rounded border border-amber-900/15 overflow-hidden">
                 {renderVector('h-24 w-auto text-amber-950/85', '#24140b')}
               </div>
 
@@ -288,42 +288,42 @@ export function Wayang3DBookCard({ character, forceOpen = false }: Wayang3DBookC
 
               {/* Top Cover Kicker */}
               <div className="text-center relative z-10">
-                <span className="text-[8px] font-mono uppercase tracking-[0.22em] text-amber-200/75 block">
+                <span className="text-[6.5px] sm:text-[8px] font-mono uppercase tracking-[0.14em] sm:tracking-[0.22em] text-amber-200/75 block truncate">
                   {theme.kicker}
                 </span>
-                <div className="w-8 h-px bg-amber-400/40 mx-auto my-1.5" />
+                <div className="w-6 sm:w-8 h-px bg-amber-400/40 mx-auto my-1 sm:my-1.5" />
               </div>
 
               {/* Center Artwork & Medallion */}
-              <div className="flex flex-col items-center justify-center my-auto py-2 relative z-10">
-                <div className="relative p-3 rounded-full border border-amber-400/30 bg-black/25 backdrop-blur-xs mb-2 shadow-inner">
+              <div className="flex flex-col items-center justify-center my-auto py-1 sm:py-2 relative z-10">
+                <div className="relative p-1.5 sm:p-3 rounded-full border border-amber-400/30 bg-black/25 backdrop-blur-xs mb-1 sm:mb-2 shadow-inner">
                   {renderVector('h-24 w-auto text-amber-100/90', theme.gold)}
                 </div>
 
-                <h3 className="font-serif text-xl font-bold text-center tracking-wide text-[#FAF5EA] drop-shadow-md">
+                <h3 className="font-serif text-sm sm:text-xl font-bold text-center tracking-wide text-[#FAF5EA] drop-shadow-md leading-tight">
                   {character.name}
                 </h3>
 
                 {character.javaneseName && (
-                  <span className="text-[10px] text-amber-200/80 italic text-center font-serif mt-0.5">
+                  <span className="text-[8.5px] sm:text-[10px] text-amber-200/80 italic text-center font-serif mt-0.5 line-clamp-1">
                     {character.javaneseName}
                   </span>
                 )}
 
-                <p className="text-[10px] font-sans text-amber-200/90 text-center font-medium mt-1 line-clamp-1 px-2">
+                <p className="text-[8px] sm:text-[10px] font-sans text-amber-200/90 text-center font-medium mt-0.5 sm:mt-1 line-clamp-1 px-1 sm:px-2">
                   {character.title || character.kingdom || 'Tokoh Adiluhung'}
                 </p>
               </div>
 
               {/* Bottom Cover Footer */}
-              <div className="text-center border-t border-amber-400/25 pt-2 relative z-10">
-                <span className="text-[8px] font-mono tracking-widest uppercase text-amber-200/70 block">
+              <div className="text-center border-t border-amber-400/25 pt-1 sm:pt-2 relative z-10">
+                <span className="hidden sm:block text-[8px] font-mono tracking-widest uppercase text-amber-200/70">
                   Serat Pewayangan Nusantara
                 </span>
-                <span className="text-[9px] text-amber-300/90 font-sans font-medium flex items-center justify-center gap-1 mt-1">
-                  <Sparkles className="w-2.5 h-2.5 text-amber-300" />
-                  <span>
-                    {isOpening ? 'Membuka...' : 'Klik untuk membuka profil'}
+                <span className="text-[8px] sm:text-[9px] text-amber-300/90 font-sans font-medium flex items-center justify-center gap-1 sm:mt-1">
+                  <Sparkles className="w-2.5 h-2.5 text-amber-300 shrink-0" />
+                  <span className="truncate">
+                    {isOpening ? 'Membuka...' : 'Ketuk untuk buka'}
                   </span>
                 </span>
               </div>
@@ -333,25 +333,25 @@ export function Wayang3DBookCard({ character, forceOpen = false }: Wayang3DBookC
       </div>
 
       {/* Auxiliary Controls Capsule Under Book */}
-      <div className="mt-3.5 w-full max-w-[270px] flex items-center justify-between gap-2 px-3.5 py-2 bg-[#17120E] hover:bg-[#221B13] rounded-xl border border-[#B99A60]/30 hover:border-[#B99A60]/70 transition-all shadow-lg group">
+      <div className="mt-2 sm:mt-3.5 w-full max-w-[148px] sm:max-w-[270px] flex items-center justify-center sm:justify-between gap-2 px-2.5 sm:px-3.5 py-1.5 sm:py-2 bg-[#17120E] hover:bg-[#221B13] rounded-xl border border-[#B99A60]/30 hover:border-[#B99A60]/70 transition-all shadow-lg group">
         <button
           type="button"
           onClick={handleOpenAndNavigate}
           disabled={isOpening}
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-[#D8C8AD] hover:text-[#F0E6D4] transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-medium text-[#D8C8AD] hover:text-[#F0E6D4] transition-colors cursor-pointer"
           title="Buka kitab dan lihat profil lengkap"
         >
-          <BookOpen className={`w-3.5 h-3.5 text-[#B99A60] ${isOpening ? 'animate-spin' : ''}`} />
+          <BookOpen className={`w-3.5 h-3.5 text-[#B99A60] shrink-0 ${isOpening ? 'animate-spin' : ''}`} />
           <span>{isOpening ? 'Membuka...' : 'Buka Kitab'}</span>
         </button>
 
-        <span className="text-[#B99A60]/30 text-xs" aria-hidden="true">|</span>
+        <span className="hidden sm:inline text-[#B99A60]/30 text-xs" aria-hidden="true">|</span>
 
         <button
           type="button"
           onClick={handleOpenAndNavigate}
           disabled={isOpening}
-          className="inline-flex items-center gap-1 text-xs font-semibold text-[#ECC47E] hover:text-white transition-colors cursor-pointer"
+          className="hidden sm:inline-flex items-center gap-1 text-xs font-semibold text-[#ECC47E] hover:text-white transition-colors cursor-pointer"
         >
           <span>Profil Lengkap</span>
           <ChevronRight className={`w-3.5 h-3.5 text-[#B99A60] ${isOpening ? 'animate-pulse' : 'group-hover:translate-x-0.5'} transition-transform`} />

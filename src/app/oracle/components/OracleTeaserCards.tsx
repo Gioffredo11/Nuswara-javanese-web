@@ -225,9 +225,6 @@ interface OracleTeaserCardsProps {
       {/* Teaser Header & Shuffle Action */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 text-left border-b border-[#C5A059]/20 pb-3">
         <div className="space-y-1">
-          <div className="inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-[#C5A059]">
-            <span>[ ARSIP ARKETIPE // {WAYANGPEDIA_ARCHETYPE_COUNT} TOKOH ]</span>
-          </div>
           <h3 className="text-xl sm:text-2xl font-royal font-bold text-[#F4EFE6] tracking-tight">
             Siapakah Cerminan Jiwamu?
           </h3>
