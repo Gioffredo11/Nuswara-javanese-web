@@ -1,29 +1,33 @@
 import { execSync } from 'child_process';
 import fs from 'fs';
 
-// Deteksi apakah sedang berjalan di CI / Cloudflare Build Container
-const isCI =
-  Boolean(process.env.CI) ||
-  Boolean(process.env.CF_PAGES) ||
-  Boolean(process.env.CLOUDFLARE_PAGES) ||
-  fs.existsSync('/opt/buildhome');
+const isVercel = Boolean(process.env.VERCEL);
+const isCloudflare =
+  !isVercel &&
+  (Boolean(process.env.CF_PAGES) ||
+    Boolean(process.env.CLOUDFLARE_PAGES) ||
+    Boolean(process.env.WORKERS_CI) ||
+    fs.existsSync('/opt/buildhome'));
 
-console.log(`[cloudflare-postinstall] Environment check: isCI=${isCI}`);
+console.log(`[postinstall] Environment check: isVercel=${isVercel}, isCloudflare=${isCloudflare}`);
 
-if (isCI) {
-  console.log('[cloudflare-postinstall] 🚀 Cloudflare CI detected.');
+if (isVercel) {
+  console.log('[postinstall] Vercel detected — running prisma generate only.');
   try {
-    console.log('[cloudflare-postinstall] Running prisma generate...');
     execSync('npx prisma generate', { stdio: 'inherit' });
-
-    console.log('[cloudflare-postinstall] Triggering opennextjs-cloudflare build...');
-    execSync('npx opennextjs-cloudflare build', { stdio: 'inherit' });
-
-    console.log('[cloudflare-postinstall] ✅ OpenNext build successfully completed!');
   } catch (error) {
-    console.error('[cloudflare-postinstall] ❌ Build step failed in CI:', error);
+    console.error('[postinstall] prisma generate failed on Vercel:', error);
+    process.exit(1);
+  }
+} else if (isCloudflare) {
+  console.log('[postinstall] Cloudflare CI detected — running prisma generate + opennextjs build.');
+  try {
+    execSync('npx prisma generate', { stdio: 'inherit' });
+    execSync('npx opennextjs-cloudflare build', { stdio: 'inherit' });
+  } catch (error) {
+    console.error('[postinstall] Build step failed in Cloudflare CI:', error);
     process.exit(1);
   }
 } else {
-  console.log('[cloudflare-postinstall] Local environment detected. Skipping automatic CI build hook.');
+  console.log('[postinstall] Local environment detected. Skipping automatic CI build hook.');
 }

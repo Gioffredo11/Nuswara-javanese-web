@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { Shuffle } from 'lucide-react';
 import Image from 'next/image';
 import { getTarotImagePath } from '@/components/ui/WayangVectors';
 import { defaultCharactersSeed } from '@/data/charactersSeed';
@@ -173,7 +172,6 @@ interface OracleTeaserCardsProps {
     ALL_ARCHETYPES[1], // Arjuna
     ALL_ARCHETYPES[2], // Srikandi
   ]);
-  const [isShuffling, setIsShuffling] = useState(false);
   const [activeFlippedSlug, setActiveFlippedSlug] = useState<string | null>(null);
 
   useEffect(() => {
@@ -208,22 +206,10 @@ interface OracleTeaserCardsProps {
     }
   }, [matchedSlug, characterName]);
 
-  function handleShuffleDeck() {
-    if (matchedSlug || isShuffling) return;
-    setIsShuffling(true);
-    setTimeout(() => {
-      const currentSlugs = displayedCards.map((c) => c.slug);
-      setDisplayedCards(getRandomThreeArchetypes(currentSlugs));
-      setTimeout(() => {
-        setIsShuffling(false);
-      }, 180);
-    }, 280);
-  }
-
   return (
     <div className="w-full space-y-4">
-      {/* Teaser Header & Shuffle Action */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 text-left border-b border-[#C5A059]/20 pb-3">
+      {/* Teaser Header */}
+      <div className="text-left border-b border-[#C5A059]/20 pb-3">
         <div className="space-y-1">
           <h3 className="text-xl sm:text-2xl font-royal font-bold text-[#F4EFE6] tracking-tight">
             Siapakah Cerminan Jiwamu?
@@ -232,20 +218,6 @@ interface OracleTeaserCardsProps {
             Perhitungan wetonmu akan menyingkap salah satu dari seluruh arketipe wayang:
           </p>
         </div>
-
-        {/* Tombol Kocok Kartu */}
-        {!matchedSlug && (
-          <button
-            type="button"
-            onClick={handleShuffleDeck}
-            disabled={isShuffling}
-            title="Kocok untuk memutar 3 arketipe wayang lainnya"
-            className="self-start sm:self-auto inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-mono font-medium text-[#C5A059] hover:text-[#0C0A08] bg-[#14110E] hover:bg-[#C5A059] border border-[#C5A059]/40 rounded-full transition-colors cursor-pointer shrink-0"
-          >
-            <Shuffle className={`w-3.5 h-3.5 transition-transform duration-500 ${isShuffling ? 'rotate-180' : ''}`} />
-            <span>Kocok Kartu</span>
-          </button>
-        )}
       </div>
 
       {/* Grid of 3 Cards with 3D Flip & Spin capability */}
@@ -272,11 +244,7 @@ interface OracleTeaserCardsProps {
                 style={{
                   transformStyle: 'preserve-3d',
                   WebkitTransformStyle: 'preserve-3d',
-                  transform: isMatch
-                    ? 'rotateY(180deg)'
-                    : isShuffling
-                    ? `rotateY(${idx % 2 === 0 ? 180 : -180}deg) scale(0.92)`
-                    : 'rotateY(0deg) scale(1)',
+                  transform: isMatch ? 'rotateY(180deg)' : 'rotateY(0deg) scale(1)',
                   transition: isMatch
                     ? 'transform 0.7s cubic-bezier(0.16, 1, 0.3, 1)'
                     : 'transform 0.35s ease-in-out',
