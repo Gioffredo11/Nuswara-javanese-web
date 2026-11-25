@@ -58,44 +58,29 @@ cp .env.example .env
 
 # Jalankan server Next.js
 npm run dev
-
-# (Opsional) Jalankan API Express backend pendukung
-npm run dev:express
 ```
 
 Buka [http://localhost:3000](http://localhost:3000) di browser Anda.
 
 ---
 
-## ☁️ Panduan Deploy ke Cloudflare Pages
+## ☁️ Panduan Deploy ke Vercel
 
-Proyek ini telah siap dihubungkan langsung ke **Cloudflare Pages** melalui repositori GitHub `Gioffredo11/Nuswara-javanese-web`:
+Proyek ini dibangun dengan arsitektur standar Next.js App Router dan siap dideploy ke **Vercel**:
 
-### Langkah Deploy via Cloudflare Dashboard (Direkomendasikan):
-
-1. Masuk ke [Cloudflare Dashboard](https://dash.cloudflare.com/).
-2. Buka menu **Workers & Pages** > **Create application** > pilih tab **Pages**.
-3. Pilih **Connect to Git** dan hubungkan akun GitHub Anda.
-4. Pilih repositori: **`Gioffredo11/Nuswara-javanese-web`**.
-5. Konfigurasi build setting:
-   - **Framework preset**: `Next.js`
-   - **Build command**: `npx @cloudflare/next-on-pages` (atau `npm run build`)
-   - **Build output directory**: `.vercel/output/static`
-   - **Root directory**: `/`
-6. Tambahkan Environment Variable di tab **Environment Variables**:
-   - `NODE_VERSION`: `20`
-   - `NEXT_PUBLIC_APP_URL`: URL Cloudflare Pages Anda (misal `https://nuswara-javanese-web.pages.dev`)
-7. Klik **Save and Deploy**. Cloudflare Pages akan otomatis mem-build dan mempublikasikan web Anda secara global di jaringan edge Cloudflare.
+1. Hubungkan repositori GitHub **`Gioffredo11/Nuswara-javanese-web`** di dashboard Vercel, atau jalankan `npx vercel --prod` dari root proyek.
+2. Gunakan framework preset **Next.js** dengan build command `npm run build`.
+3. Atur environment variables sesuai `.env.example` (seperti `DATABASE_URL`, `SESSION_SECRET`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, dan `APP_BASE_URL`).
 
 ---
 
 ## 🛠️ Tech Stack
 
 - **Framework**: Next.js 16 (App Router, Turbopack)
-- **UI & Styling**: React 19, Tailwind CSS v4, Lucide Icons, Three.js
+- **UI & Styling**: React 19, Tailwind CSS v4, Lucide Icons
 - **Testing**: Vitest
 - **Database ORM**: Prisma
-- **Deployment Target**: Cloudflare Pages / Vercel
+- **Deployment Target**: Vercel
 
 ---
 
