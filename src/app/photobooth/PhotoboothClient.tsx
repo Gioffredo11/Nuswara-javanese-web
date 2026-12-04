@@ -364,42 +364,18 @@ export function PhotoboothClient({ autoStart = false }: { autoStart?: boolean } 
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
       {/* Editorial Header */}
       <div className="border-b border-[#C5A059]/20 pb-8 mb-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div className="space-y-2">
-            <h2 className="text-3xl sm:text-5xl font-royal font-bold text-[#F4EFE6] tracking-tight">
-              Bilik Foto Jawa Kontemporer
-            </h2>
-            <p className="text-xs sm:text-sm text-[#A89F91] leading-relaxed font-sans max-w-2xl">
-              Abadikan 4 pose budaya langsung dari kameramu. Pilih nuansa filter Mataram, padukan dengan 12 corak adiluhung berdasar riset arsip Jawa, lalu unduh strip vertikal beresolusi tinggi.
-            </p>
-          </div>
-
-          <div className="text-xs font-mono text-[#A89F91] border border-[#C5A059]/30 px-3.5 py-2 bg-[#14110E] rounded-xl shrink-0">
-            <span className="text-[#C5A059] font-bold">FORMAT // 1:3</span> VERTICAL STRIP
-          </div>
+        <div className="space-y-2">
+          <h2 className="text-3xl sm:text-5xl font-royal font-bold text-[#F4EFE6] tracking-tight">
+            Bilik Foto Jawa Kontemporer
+          </h2>
+          <p className="text-xs sm:text-sm text-[#A89F91] leading-relaxed font-sans max-w-2xl">
+            Abadikan 4 pose budaya langsung dari kameramu. Pilih nuansa filter Mataram, padukan dengan 12 corak adiluhung berdasar riset arsip Jawa, lalu unduh strip vertikal beresolusi tinggi.
+          </p>
         </div>
       </div>
 
       {/* UNIFIED 3-COLUMN DARKROOM STUDIO WORKSPACE (5 : 4 : 3 GRID) */}
       <div className="border border-[#C5A059]/30 bg-[#14110E] shadow-2xl rounded-2xl overflow-hidden">
-        {/* Studio Top Control Strip */}
-        <div className="flex flex-wrap items-center justify-between px-5 py-3 border-b border-[#C5A059]/20 bg-[#0C0A08] text-xs font-mono">
-          <div className="flex items-center gap-2">
-            <span className="text-[#C5A059]">❖</span>
-            <span className="font-bold text-[#F4EFE6] uppercase tracking-wider">
-              DARKROOM STUDIO WORKSPACE
-            </span>
-            <span className="text-[#C5A059]/40">•</span>
-            <span className="text-[#A89F91]">3-PANE INTEGRATED EDITORIAL LAYOUT</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <span className="text-[#A89F91]">STATUS POSE:</span>
-            <span className="text-[#0C0A08] bg-[#C5A059] px-2.5 py-0.5 font-bold rounded-full">
-              {photos.length} / 4 POSE
-            </span>
-          </div>
-        </div>
-
         {/* 3-Column Desk: Viewfinder (5 cols) : Kurasi Filter & Bingkai (4 cols) : Pratinjau (3 cols) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-[#C5A059]/20 items-stretch">
           
@@ -408,16 +384,6 @@ export function PhotoboothClient({ autoStart = false }: { autoStart?: boolean } 
               ========================================================================= */}
           <div className="lg:col-span-5 p-5 space-y-4 flex flex-col justify-between bg-[#100D0A]">
             <div className="space-y-3">
-              {/* Camera Header Plate */}
-              <div className="flex items-center justify-between text-xs font-mono border-b border-[#C5A059]/15 pb-2">
-                <span className="text-[#C5A059] font-bold uppercase tracking-wider">
-                  01 // VIEWFINDER KAMERA
-                </span>
-                <span className="text-[#A89F91]">
-                  {cameraActive ? 'KAMERA AKTIF' : 'STANDBY'}
-                </span>
-              </div>
-
               {/* Viewfinder Frame with Studio Reticles */}
               <div className="relative aspect-[4/3] bg-[#0C0A08] border border-[#C5A059]/40 rounded-2xl overflow-hidden flex items-center justify-center">
                 {/* Darkroom Reticle Corner Accents */}
@@ -529,7 +495,6 @@ export function PhotoboothClient({ autoStart = false }: { autoStart?: boolean } 
                     disabled={photos.length >= 4 || isCountingDown}
                     className="flex-1 py-3 bg-[#C5A059] hover:bg-[#D5B36E] disabled:opacity-40 text-[#0C0A08] text-xs font-mono uppercase font-bold tracking-wider transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-md rounded-xl"
                   >
-                    <span className="text-[#0C0A08]">❖</span>
                     <span>{isCountingDown ? 'Mengambil Pose...' : 'Burst 4 Pose'}</span>
                   </button>
                   <button
@@ -590,16 +555,6 @@ export function PhotoboothClient({ autoStart = false }: { autoStart?: boolean } 
               KOLOM 2: KURASI FILTER & 12 BINGKAI BUDAYA (4 BAGIAN / 12 COLS)
               ========================================================================= */}
           <div className="lg:col-span-4 p-5 space-y-5 bg-[#14110E] overflow-y-auto max-h-[820px]">
-            {/* Header Plate */}
-            <div className="flex items-center justify-between text-xs font-mono border-b border-[#C5A059]/15 pb-2">
-              <span className="text-[#C5A059] font-bold uppercase tracking-wider">
-                02 // FILTER &amp; BINGKAI BUDAYA
-              </span>
-              <span className="text-[#A89F91]">
-                {CULTURAL_FRAMES.length} MOTIF
-              </span>
-            </div>
-
             {/* Filter Nuansa */}
             <div className="space-y-2">
               <div className="flex items-center justify-between text-xs font-mono">
@@ -703,8 +658,8 @@ export function PhotoboothClient({ autoStart = false }: { autoStart?: boolean } 
                         {FRAME_ORIGIN_SHORT[f.id] || 'NUSANTARA'}
                       </span>
                       {isSelected ? (
-                        <span className="px-1.5 py-0.5 bg-[#C5A059] text-[#0C0A08] text-[8.5px] font-mono font-bold tracking-wider rounded flex items-center gap-0.5 shadow-xs shrink-0">
-                          <span>❖</span> AKTIF
+                        <span className="px-1.5 py-0.5 bg-[#C5A059] text-[#0C0A08] text-[8.5px] font-mono font-bold tracking-wider rounded shadow-xs shrink-0">
+                          AKTIF
                         </span>
                       ) : (
                         <span className="text-[8.5px] font-mono text-[#A89F91] shrink-0">
@@ -776,16 +731,6 @@ export function PhotoboothClient({ autoStart = false }: { autoStart?: boolean } 
               ========================================================================= */}
           <div className="lg:col-span-3 p-5 space-y-4 bg-[#0C0A08] flex flex-col justify-between">
             <div className="space-y-3">
-              {/* Header Plate */}
-              <div className="flex items-center justify-between text-xs font-mono border-b border-[#C5A059]/15 pb-2">
-                <span className="text-[#C5A059] font-bold uppercase tracking-wider">
-                  03 // PRATINJAU STRIP
-                </span>
-                <span className="text-[#A89F91] text-[11px]">
-                  1:3 VERTIKAL
-                </span>
-              </div>
-
               {/* Strip Preview Container (Darkroom Presentation Stage) */}
               <div className="flex justify-center bg-[#080705] p-3 border border-[#C5A059]/20 rounded-2xl min-h-[460px] items-center">
                 <PhotoboothStripPreview
@@ -857,7 +802,7 @@ export function PhotoboothClient({ autoStart = false }: { autoStart?: boolean } 
               </div>
             ) : (
               <div className="p-3.5 bg-[#14110E] border border-[#C5A059]/20 rounded-xl text-center text-xs font-mono text-[#A89F91] space-y-1">
-                <span className="text-[#C5A059] block">❖ AMBIL 4 POSE ❖</span>
+                <span className="text-[#C5A059] block">AMBIL 4 POSE</span>
                 <p className="text-[10px] text-[#A89F91]/80">
                   Strip 4-cut resolusi tinggi akan otomatis dirender setelah 4 foto terisi.
                 </p>
