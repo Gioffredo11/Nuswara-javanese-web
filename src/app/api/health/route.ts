@@ -1,9 +1,22 @@
 import { NextResponse } from 'next/server';
+import { prisma } from '@/server/db';
 
 export async function GET() {
-  return NextResponse.json({
-    status: 'ok',
-    service: 'jawa-epic-backend',
-    timestamp: new Date().toISOString(),
-  });
+  try {
+    const charactersCount = await prisma.character.count();
+    return NextResponse.json({
+      status: 'ok',
+      service: 'nuswara',
+      database: 'connected',
+      charactersCount,
+      timestamp: new Date().toISOString(),
+    });
+  } catch {
+    return NextResponse.json({
+      status: 'ok',
+      service: 'nuswara',
+      database: 'fallback',
+      timestamp: new Date().toISOString(),
+    });
+  }
 }

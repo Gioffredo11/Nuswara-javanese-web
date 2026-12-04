@@ -3,7 +3,7 @@ generator client {
 }
 
 datasource db {
-  provider = "mysql"
+  provider = "postgresql"
   url      = env("DATABASE_URL")
 }
 
@@ -109,7 +109,6 @@ model Character {
 
   @@index([categoryId])
   @@index([status])
-  @@fulltext([name, shortDescription])
   @@map("characters")
 }
 

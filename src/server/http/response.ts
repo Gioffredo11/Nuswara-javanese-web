@@ -55,20 +55,19 @@ export function errorResponse(err: unknown): NextResponse<ApiResponseError> {
     return NextResponse.json({ error: errorPayload }, { status: err.statusCode });
   }
 
-  // 3. Database Connection Errors (Prisma / MySQL)
+  // 3. Database Connection Errors (Prisma)
   if (
     err &&
     typeof err === 'object' &&
     ('name' in err && (err as any).name === 'PrismaClientInitializationError' ||
      String(err).includes("Can't reach database server"))
   ) {
-    console.error('[Database Connection Error]: MySQL is not reachable on port 3306.');
+    console.error('[Database Connection Error]: Database is not reachable.');
     return NextResponse.json(
       {
         error: {
           code: 'DATABASE_CONNECTION_ERROR',
-          message:
-            'Gagal terhubung ke database MySQL (port 3306). Pastikan Apache & MySQL di XAMPP/Laragon sudah dijalankan.',
+          message: 'Gagal terhubung ke database. Silakan coba beberapa saat lagi.',
         },
       },
       { status: 503 }

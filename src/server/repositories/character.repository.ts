@@ -29,10 +29,10 @@ export class CharacterRepository {
 
     if (q) {
       where.OR = [
-        { name: { contains: q } },
-        { javaneseName: { contains: q } },
-        { shortDescription: { contains: q } },
-        { uniqueFacts: { contains: q } },
+        { name: { contains: q, mode: 'insensitive' } },
+        { javaneseName: { contains: q, mode: 'insensitive' } },
+        { shortDescription: { contains: q, mode: 'insensitive' } },
+        { uniqueFacts: { contains: q, mode: 'insensitive' } },
       ];
     }
 
