@@ -8,7 +8,6 @@ import {
   Search,
   X,
   History,
-  Command,
   Sparkles,
 } from 'lucide-react';
 import {
@@ -86,11 +85,11 @@ export function NavbarSearchBar() {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  // Global hotkey: Ctrl+K / Cmd+K or "/" to focus search input
+  // Global hotkey: Ctrl+Enter / Cmd+Enter or "/" to focus search input
   useEffect(() => {
     function handleKeyDown(e: KeyboardEvent) {
       if (
-        (e.key === 'k' && (e.metaKey || e.ctrlKey)) ||
+        (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && document.activeElement !== inputRef.current) ||
         (e.key === '/' && document.activeElement?.tagName !== 'INPUT' && document.activeElement?.tagName !== 'TEXTAREA')
       ) {
         e.preventDefault();
@@ -201,8 +200,8 @@ export function NavbarSearchBar() {
             <X className="w-3 h-3" />
           </button>
         ) : (
-          <kbd className="hidden md:inline-flex items-center gap-0.5 text-[9px] font-mono font-medium text-[#8C8275] bg-[#221810] border border-[#C59B53]/25 px-1.5 py-0.5 rounded-sm shrink-0 ml-1">
-            <Command className="w-2.5 h-2.5" />K
+          <kbd className="hidden md:inline-flex items-center text-[9px] font-mono font-medium text-[#8C8275] bg-[#221810] border border-[#C59B53]/25 px-1.5 py-0.5 rounded-sm shrink-0 ml-1 whitespace-nowrap">
+            Ctrl + Enter
           </kbd>
         )}
       </div>

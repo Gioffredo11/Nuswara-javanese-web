@@ -495,12 +495,18 @@ export function Navbar() {
       </header>
 
       {/* ============================================================ */}
-      {/* 2. MOBILE BOTTOM FLOATING NAVBAR PILL (Unified Single Pill) */}
+      {/* 2. MOBILE TOP FLOATING NAVBAR PILL (Unified Single Pill)     */}
       {/* ============================================================ */}
       <div
-        className="lg:hidden fixed bottom-3 inset-x-2 sm:bottom-4 sm:inset-x-6 sm:max-w-lg sm:mx-auto z-50 pointer-events-auto transition-all duration-300"
+        className="lg:hidden fixed top-3 inset-x-2 sm:top-4 sm:inset-x-6 sm:max-w-xl sm:mx-auto z-40 pointer-events-auto transition-all duration-300"
       >
-        <div className="relative w-full rounded-full bg-[#0D0C0A]/95 backdrop-blur-2xl border border-[#C59B53]/45 shadow-[0_12px_40px_rgba(0,0,0,0.85),0_0_20px_rgba(197,155,83,0.15)] px-1.5 sm:px-3 py-1 sm:py-1.5 flex items-center justify-between">
+        <div
+          className={`relative w-full rounded-full transition-all duration-300 px-1.5 sm:px-3 py-1 sm:py-1.5 flex items-center justify-between ${
+            isScrolled
+              ? 'bg-[#0D0C0A]/95 backdrop-blur-2xl border border-[#C59B53]/45 shadow-[0_12px_36px_rgba(0,0,0,0.8),0_0_18px_rgba(197,155,83,0.14)]'
+              : 'bg-[#0D0C0A]/85 backdrop-blur-xl border border-[#C59B53]/30 shadow-[0_10px_28px_rgba(0,0,0,0.65)]'
+          }`}
+        >
           {/* Mobile Nav Links with Liquid Glass Sliding Active Pill */}
           <nav
             ref={mobileNavRef}
