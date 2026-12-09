@@ -30,7 +30,9 @@ export type FrameId =
   | 'surya-majapahit'
   | 'alas-alasan'
   | 'christmas-festive'
-  | 'christmas-maroon';
+  | 'christmas-maroon'
+  | 'christmas-village'
+  | 'christmas-film';
 
 export type CulturalCategory =
   | 'semua'
@@ -472,6 +474,94 @@ export const CHRISTMAS_FRAMES: PhotoboothCulturalFrame[] = [
       textSecondary: '#FDE68A',
       badgeBg: 'rgba(153, 27, 27, 0.35)',
       badgeText: '#FDE68A',
+    },
+    svgPatternUrl: '',
+    svgPatternTile: '',
+  },
+  {
+    id: 'christmas-village',
+    name: 'Desa Salju (4-Cut)',
+    javaneseName: 'Christmas Edition • Winter Village',
+    category: 'christmas',
+    edition: 'christmas',
+    motifCategory: 'Edisi Spesial Natal',
+    origin: 'Christmas Edition',
+    philosophy: 'Suasana desa bersalju bergaya cat air dengan rumah kue jahe, pondok kayu, untaian cemara, dan pita beludru merah di penghujung tahun.',
+    description: 'Bingkai spesial Natal 4-cut bernuansa putih emas klasik dengan hiasan garland cemara, pita, rumah kue jahe, dan snowman.',
+    pinterestSearchUrl: '',
+    directImageUrl: '/frames/christmas-village-4cut.png',
+    overlayImage: {
+      src: '/frames/christmas-village-4cut.png',
+      width: 326,
+      height: 875,
+      photoCount: 4,
+      slots: [
+        { x: 0.115, y: 0.021, w: 0.77, h: 0.189 },
+        { x: 0.115, y: 0.228, w: 0.77, h: 0.189 },
+        { x: 0.115, y: 0.433, w: 0.77, h: 0.19 },
+        { x: 0.115, y: 0.644, w: 0.77, h: 0.185 },
+      ],
+      viewfinderSlots: [
+        { x: 0.04, y: 0.0, w: 0.92, h: 0.224 },
+        { x: 0.04, y: 0.205, w: 0.92, h: 0.224 },
+        { x: 0.04, y: 0.412, w: 0.92, h: 0.224 },
+        { x: 0.04, y: 0.62, w: 0.92, h: 0.224 },
+      ],
+    },
+    palette: {
+      background: '#1C1612',
+      cardBg: '#120E0B',
+      borderOuter: '#D4AF37',
+      borderInner: '#991B1B',
+      accentGold: '#ECC47E',
+      textPrimary: '#FFFDF7',
+      textSecondary: '#E7D7B9',
+      badgeBg: 'rgba(185, 28, 28, 0.25)',
+      badgeText: '#FDE68A',
+    },
+    svgPatternUrl: '',
+    svgPatternTile: '',
+  },
+  {
+    id: 'christmas-film',
+    name: 'Film Natal (4-Cut)',
+    javaneseName: 'Christmas Edition • 35mm Holiday Film',
+    category: 'christmas',
+    edition: 'christmas',
+    motifCategory: 'Edisi Spesial Natal',
+    origin: 'Christmas Edition',
+    philosophy: 'Gaya klise film 35mm retro dipadukan topi Santa, cokelat panas, pita satin merah, boneka beruang, dan pohon cemara Natal.',
+    description: 'Bingkai spesial Natal 4-cut bergaya film 35mm analog berhias topi Santa, mug cokelat panas, pita merah, teddy bear, dan cemara.',
+    pinterestSearchUrl: '',
+    directImageUrl: '/frames/christmas-film-4cut.png',
+    overlayImage: {
+      src: '/frames/christmas-film-4cut.png',
+      width: 576,
+      height: 1024,
+      photoCount: 4,
+      slots: [
+        { x: 0.237, y: 0.019, w: 0.527, h: 0.225 },
+        { x: 0.237, y: 0.264, w: 0.527, h: 0.225 },
+        { x: 0.237, y: 0.51, w: 0.527, h: 0.225 },
+        { x: 0.237, y: 0.755, w: 0.527, h: 0.225 },
+      ],
+      viewfinderSlots: [
+        { x: 0.06, y: 0.0, w: 0.94, h: 0.262 },
+        { x: 0.06, y: 0.246, w: 0.88, h: 0.258 },
+        { x: 0.06, y: 0.492, w: 0.88, h: 0.258 },
+        { x: 0.06, y: 0.738, w: 0.88, h: 0.26 },
+      ],
+    },
+    palette: {
+      background: '#1C1917',
+      cardBg: '#141210',
+      borderOuter: '#B91C1C',
+      borderInner: '#E7E5E4',
+      accentGold: '#F59E0B',
+      textPrimary: '#FAFAF9',
+      textSecondary: '#D6D3D1',
+      badgeBg: 'rgba(185, 28, 28, 0.28)',
+      badgeText: '#FCA5A5',
     },
     svgPatternUrl: '',
     svgPatternTile: '',

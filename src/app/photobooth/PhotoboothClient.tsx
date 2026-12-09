@@ -44,6 +44,8 @@ const FRAME_ORIGIN_SHORT: Record<FrameId, string> = {
   'alas-alasan': 'MANGKUNEGARAN',
   'christmas-festive': 'NATAL SPESIAL',
   'christmas-maroon': 'NATAL SPESIAL',
+  'christmas-village': 'NATAL SPESIAL',
+  'christmas-film': 'NATAL SPESIAL',
 };
 
 const CATEGORY_TABS: { id: CulturalCategory; label: string }[] = [
