@@ -1,5 +1,5 @@
 import React from 'react';
-import { Camera, Sparkles } from 'lucide-react';
+import { Camera } from 'lucide-react';
 import { PhotoboothCulturalFrame } from '@/data/photoboothFrames';
 
 interface PhotoboothStripPreviewProps {
@@ -21,18 +21,78 @@ export function PhotoboothStripPreview({
   customText,
   customSubtext,
 }: PhotoboothStripPreviewProps) {
+  const requiredCount = frame.overlayImage?.photoCount ?? 4;
+
   // If high-resolution strip canvas has already rendered the complete PNG, display it
-  if (stripUrl && photos.length === 4) {
+  if (stripUrl && photos.length >= requiredCount) {
+    const outHeight = frame.overlayImage
+      ? Math.round(800 * (frame.overlayImage.height / frame.overlayImage.width))
+      : 2400;
     return (
       <div className="relative group transition-all duration-300">
         <img
           src={stripUrl}
-          alt={`Hasil Photo Strip 4-Cut ${frame.name}`}
+          alt={`Hasil Photo Strip ${requiredCount}-Cut ${frame.name}`}
           className="max-h-[540px] w-auto rounded-lg shadow-2xl border-2 border-stone-800/20 object-contain mx-auto"
         />
         <div className="absolute top-2 right-2 bg-stone-900/85 backdrop-blur-xs text-[10px] font-mono text-amber-300 px-2 py-0.5 rounded border border-amber-500/30 opacity-0 group-hover:opacity-100 transition-opacity">
-          800 × 2400 PNG High-Res
+          800 × {outHeight} PNG High-Res
         </div>
+      </div>
+    );
+  }
+
+  // Live preview for transparent PNG overlay frames (Christmas Edition)
+  if (frame.overlayImage) {
+    const overlay = frame.overlayImage;
+    return (
+      <div
+        style={{ aspectRatio: `${overlay.width} / ${overlay.height}` }}
+        className="w-52 sm:w-56 relative rounded-lg overflow-hidden shadow-2xl transition-all duration-300"
+      >
+        {overlay.slots.map((slot, idx) => {
+          const photo = photos[idx];
+          return (
+            <div
+              key={idx}
+              style={{
+                left: `${slot.x * 100}%`,
+                top: `${slot.y * 100}%`,
+                width: `${slot.w * 100}%`,
+                height: `${slot.h * 100}%`,
+                backgroundColor: frame.palette.cardBg,
+              }}
+              className="absolute z-0 overflow-hidden flex flex-col items-center justify-center"
+            >
+              {photo ? (
+                <img
+                  src={photo}
+                  alt={`Snap pose ${idx + 1}`}
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                <div className="flex flex-col items-center justify-center text-center p-1">
+                  <Camera
+                    style={{ color: frame.palette.accentGold }}
+                    className="w-3.5 h-3.5 mb-0.5 opacity-75"
+                  />
+                  <span
+                    style={{ color: frame.palette.textSecondary }}
+                    className="text-[9px] font-mono"
+                  >
+                    Pose #{idx + 1}
+                  </span>
+                </div>
+              )}
+            </div>
+          );
+        })}
+
+        <img
+          src={overlay.src}
+          alt={frame.name}
+          className="absolute inset-0 w-full h-full object-contain pointer-events-none z-10 select-none"
+        />
       </div>
     );
   }

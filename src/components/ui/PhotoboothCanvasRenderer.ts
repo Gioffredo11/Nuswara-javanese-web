@@ -635,6 +635,51 @@ export async function renderPhotoboothStripCanvas(
   const { photos, frameId, customText, customSubtext } = options;
   const frame = getFrameById(frameId);
 
+  // Special transparent PNG overlay frames (e.g. Christmas Edition)
+  if (frame.overlayImage) {
+    const overlay = frame.overlayImage;
+    stripCanvas.width = 800;
+    stripCanvas.height = Math.round(800 * (overlay.height / overlay.width));
+    const ctx = stripCanvas.getContext('2d');
+    if (!ctx) throw new Error('Canvas 2D context not available');
+
+    ctx.clearRect(0, 0, stripCanvas.width, stripCanvas.height);
+
+    // Draw each captured photo snugly inside its exact window rectangle behind the overlay
+    for (let i = 0; i < overlay.slots.length; i++) {
+      const slot = overlay.slots[i];
+      const sx = Math.round(slot.x * stripCanvas.width);
+      const sy = Math.round(slot.y * stripCanvas.height);
+      const sw = Math.round(slot.w * stripCanvas.width);
+      const sh = Math.round(slot.h * stripCanvas.height);
+
+      ctx.fillStyle = frame.palette.cardBg;
+      ctx.fillRect(sx, sy, sw, sh);
+
+      if (photos[i]) {
+        const img = new Image();
+        img.src = photos[i];
+        await new Promise((resolve) => {
+          img.onload = resolve;
+          img.onerror = resolve;
+        });
+        drawImageCover(ctx, img, sx, sy, sw, sh);
+      }
+    }
+
+    // Draw the transparent PNG artwork overlay on top of the photos
+    const overlayImg = new Image();
+    overlayImg.crossOrigin = 'anonymous';
+    overlayImg.src = overlay.src;
+    await new Promise((resolve) => {
+      overlayImg.onload = resolve;
+      overlayImg.onerror = resolve;
+    });
+    ctx.drawImage(overlayImg, 0, 0, stripCanvas.width, stripCanvas.height);
+
+    return stripCanvas.toDataURL('image/png');
+  }
+
   // Set vertical 4-cut canvas dimensions: 800w x 2400h (Format 1:3)
   stripCanvas.width = 800;
   stripCanvas.height = 2400;

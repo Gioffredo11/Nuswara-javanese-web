@@ -45,16 +45,18 @@ export function JavaneseViewfinderOverlay({ frameId }: { frameId: FrameId }) {
         />
       )}
 
-      {/* Repeating Cultural Motif Watermark Perimeter for All Frames */}
-      <div
-        className="absolute inset-0 pointer-events-none z-10 opacity-25"
-        style={{
-          backgroundImage: `url('/images/patterns/${frame.id}.svg')`,
-          backgroundRepeat: 'repeat',
-          maskImage: 'radial-gradient(circle at center, transparent 72%, black 100%)',
-          WebkitMaskImage: 'radial-gradient(circle at center, transparent 72%, black 100%)',
-        }}
-      />
+      {/* Repeating Cultural Motif Watermark Perimeter for Vector Cultural Frames */}
+      {!frame.overlayImage && (
+        <div
+          className="absolute inset-0 pointer-events-none z-10 opacity-25"
+          style={{
+            backgroundImage: `url('/images/patterns/${frame.id}.svg')`,
+            backgroundRepeat: 'repeat',
+            maskImage: 'radial-gradient(circle at center, transparent 72%, black 100%)',
+            WebkitMaskImage: 'radial-gradient(circle at center, transparent 72%, black 100%)',
+          }}
+        />
+      )}
 
       {/* Top Bar with Cultural Edition Badge */}
       <div className="relative z-30 flex items-center justify-between">
@@ -70,7 +72,7 @@ export function JavaneseViewfinderOverlay({ frameId }: { frameId: FrameId }) {
           <span>{frame.javaneseName}</span>
         </div>
         <div className="text-[10px] font-mono text-amber-200/90 bg-black/75 px-2.5 py-1 rounded-lg border border-amber-500/30 backdrop-blur-md">
-          Format 1:3 • 4-Cut Strip
+          Format 1:3 • {frame.overlayImage?.photoCount ?? 4}-Cut Strip
         </div>
       </div>
 

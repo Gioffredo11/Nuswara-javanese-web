@@ -28,14 +28,32 @@ export type FrameId =
   | 'sekar-jagad'
   | 'semen-rama'
   | 'surya-majapahit'
-  | 'alas-alasan';
+  | 'alas-alasan'
+  | 'christmas-festive'
+  | 'christmas-maroon';
 
 export type CulturalCategory =
   | 'semua'
+  | 'christmas'
   | 'keraton-mataram'
   | 'geometri-klasik'
   | 'kriya-arsitektur'
   | 'alam-pesisir';
+
+export interface OverlaySlotRect {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
+export interface FrameOverlayConfig {
+  src: string;
+  width: number;
+  height: number;
+  photoCount: number;
+  slots: OverlaySlotRect[];
+}
 
 export interface FramePalette {
   background: string;
@@ -54,12 +72,14 @@ export interface PhotoboothCulturalFrame {
   name: string;
   javaneseName: string;
   category: CulturalCategory;
+  edition?: 'christmas';
   motifCategory: string;
   origin: string;
   philosophy: string;
   description: string;
   pinterestSearchUrl: string;
   directImageUrl: string;
+  overlayImage?: FrameOverlayConfig;
   palette: FramePalette;
   svgPatternUrl: string;
   svgPatternTile: string;
@@ -368,7 +388,90 @@ export const CULTURAL_FRAMES: PhotoboothCulturalFrame[] = [
   },
 ];
 
+export const CHRISTMAS_FRAMES: PhotoboothCulturalFrame[] = [
+  {
+    id: 'christmas-festive',
+    name: 'Natal Ceria (4-Cut)',
+    javaneseName: 'Christmas Edition • Feliz Navidad',
+    category: 'christmas',
+    edition: 'christmas',
+    motifCategory: 'Edisi Spesial Natal',
+    origin: 'Christmas Edition',
+    philosophy: 'Kehangatan pita merah, lampu Natal, manusia salju, dan rusa kutub untuk mengabadikan keceriaan Hari Natal bersama orang terkasih.',
+    description: 'Bingkai spesial Natal 4-cut berhias pita merah, lampu hias, kaos kaki Natal, lonceng emas, manusia salju, dan rusa.',
+    pinterestSearchUrl: '',
+    directImageUrl: '/frames/christmas-festive-4cut.png',
+    overlayImage: {
+      src: '/frames/christmas-festive-4cut.png',
+      width: 320,
+      height: 905,
+      photoCount: 4,
+      slots: [
+        { x: 0.112, y: 0.065, w: 0.774, h: 0.174 },
+        { x: 0.112, y: 0.262, w: 0.774, h: 0.178 },
+        { x: 0.112, y: 0.464, w: 0.774, h: 0.175 },
+        { x: 0.112, y: 0.664, w: 0.774, h: 0.178 },
+      ],
+    },
+    palette: {
+      background: '#1E0D0D',
+      cardBg: '#120808',
+      borderOuter: '#B91C1C',
+      borderInner: '#166534',
+      accentGold: '#F59E0B',
+      textPrimary: '#FFF5F5',
+      textSecondary: '#FECACA',
+      badgeBg: 'rgba(185, 28, 28, 0.28)',
+      badgeText: '#FCA5A5',
+    },
+    svgPatternUrl: '',
+    svgPatternTile: '',
+  },
+  {
+    id: 'christmas-maroon',
+    name: 'Maroon Natal (3-Cut)',
+    javaneseName: 'Christmas Edition • Maroon Classic',
+    category: 'christmas',
+    edition: 'christmas',
+    motifCategory: 'Edisi Spesial Natal',
+    origin: 'Christmas Edition',
+    philosophy: 'Nuansa merah marun klasik berpadu daun holly, permen tongkat, kue jahe, dan tulisan Feliz Navidad keemasan.',
+    description: 'Bingkai spesial Natal 3-cut berwarna merah marun klasik dengan ornamen holly, gingerbread, lonceng, dan snowman.',
+    pinterestSearchUrl: '',
+    directImageUrl: '/frames/christmas-maroon-3cut.png',
+    overlayImage: {
+      src: '/frames/christmas-maroon-3cut.png',
+      width: 269,
+      height: 809,
+      photoCount: 3,
+      slots: [
+        { x: 0.084, y: 0.054, w: 0.838, h: 0.251 },
+        { x: 0.084, y: 0.333, w: 0.838, h: 0.253 },
+        { x: 0.084, y: 0.614, w: 0.838, h: 0.251 },
+      ],
+    },
+    palette: {
+      background: '#3B0A10',
+      cardBg: '#22060A',
+      borderOuter: '#991B1B',
+      borderInner: '#ECC47E',
+      accentGold: '#FCD34D',
+      textPrimary: '#FFF8F0',
+      textSecondary: '#FDE68A',
+      badgeBg: 'rgba(153, 27, 27, 0.35)',
+      badgeText: '#FDE68A',
+    },
+    svgPatternUrl: '',
+    svgPatternTile: '',
+  },
+];
+
+export const ALL_PHOTOBOOTH_FRAMES: PhotoboothCulturalFrame[] = [
+  ...CULTURAL_FRAMES,
+  ...CHRISTMAS_FRAMES,
+];
+
 export function getFrameById(id: string): PhotoboothCulturalFrame {
-  const found = CULTURAL_FRAMES.find((f) => f.id === id);
+  const found = ALL_PHOTOBOOTH_FRAMES.find((f) => f.id === id);
   return found || CULTURAL_FRAMES[0];
 }

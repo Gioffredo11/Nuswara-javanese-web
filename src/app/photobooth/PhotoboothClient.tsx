@@ -12,9 +12,11 @@ import {
   Sliders,
   Image as ImageIcon,
   Printer,
+  Snowflake,
 } from 'lucide-react';
 import {
   CULTURAL_FRAMES,
+  CHRISTMAS_FRAMES,
   FrameId,
   CulturalCategory,
   getFrameById,
@@ -40,10 +42,13 @@ const FRAME_ORIGIN_SHORT: Record<FrameId, string> = {
   'semen-rama': 'YOGYAKARTA',
   'surya-majapahit': 'MAJAPAHIT',
   'alas-alasan': 'MANGKUNEGARAN',
+  'christmas-festive': 'NATAL SPESIAL',
+  'christmas-maroon': 'NATAL SPESIAL',
 };
 
 const CATEGORY_TABS: { id: CulturalCategory; label: string }[] = [
-  { id: 'semua', label: 'Semua Corak' },
+  { id: 'semua', label: 'Semua' },
+  { id: 'christmas', label: 'Christmas Edition' },
   { id: 'keraton-mataram', label: 'Keraton' },
   { id: 'geometri-klasik', label: 'Geometri' },
   { id: 'kriya-arsitektur', label: 'Kriya' },
@@ -80,12 +85,16 @@ export function PhotoboothClient({ autoStart = false }: { autoStart?: boolean } 
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const currentFrame = getFrameById(activeFrame);
+  const requiredPhotos = currentFrame.overlayImage?.photoCount ?? 4;
 
-  // Filter frames based on selected category
+  // Filter regular Javanese cultural frames based on selected category
   const filteredFrames = useMemo(() => {
+    if (selectedCategory === 'christmas') return [];
     if (selectedCategory === 'semua') return CULTURAL_FRAMES;
     return CULTURAL_FRAMES.filter((f) => f.category === selectedCategory);
   }, [selectedCategory]);
+
+  const showChristmasSection = selectedCategory === 'semua' || selectedCategory === 'christmas';
 
   // Initialize Camera
   const startCamera = useCallback(async () => {
@@ -198,7 +207,7 @@ export function PhotoboothClient({ autoStart = false }: { autoStart?: boolean } 
 
   // Take a single snap with 3s countdown
   const handleTakeSnap = async () => {
-    if (photos.length >= 4 || isCountingDown) return;
+    if (photos.length >= requiredPhotos || isCountingDown) return;
     setIsCountingDown(true);
     await runCountdown(3);
     triggerFlash();
@@ -209,14 +218,14 @@ export function PhotoboothClient({ autoStart = false }: { autoStart?: boolean } 
     setIsCountingDown(false);
   };
 
-  // Take 4 snaps consecutively in burst mode
+  // Take snaps consecutively in burst mode
   const handleTakeFourBurst = async () => {
-    if (photos.length >= 4 || isCountingDown) return;
+    if (photos.length >= requiredPhotos || isCountingDown) return;
     setIsCountingDown(true);
     setPhotos([]);
 
     const newSnaps: string[] = [];
-    for (let i = 0; i < 4; i++) {
+    for (let i = 0; i < requiredPhotos; i++) {
       await runCountdown(3);
       triggerFlash();
       const snap = capturePhoto();
@@ -224,7 +233,7 @@ export function PhotoboothClient({ autoStart = false }: { autoStart?: boolean } 
         newSnaps.push(snap);
         setPhotos([...newSnaps]);
       }
-      if (i < 3) {
+      if (i < requiredPhotos - 1) {
         await new Promise((r) => setTimeout(r, 800));
       }
     }
@@ -236,7 +245,8 @@ export function PhotoboothClient({ autoStart = false }: { autoStart?: boolean } 
     const files = e.target.files;
     if (!files || files.length === 0) return;
 
-    const remainingSlots = 4 - photos.length;
+    const remainingSlots = requiredPhotos - photos.length;
+    if (remainingSlots <= 0) return;
     const filesToRead = Array.from(files).slice(0, remainingSlots);
 
     filesToRead.forEach((file) => {
@@ -244,7 +254,7 @@ export function PhotoboothClient({ autoStart = false }: { autoStart?: boolean } 
       reader.onload = (loadEvent) => {
         if (loadEvent.target?.result) {
           setPhotos((prev) => {
-            if (prev.length >= 4) return prev;
+            if (prev.length >= requiredPhotos) return prev;
             return [...prev, loadEvent.target!.result as string];
           });
         }
@@ -269,7 +279,7 @@ export function PhotoboothClient({ autoStart = false }: { autoStart?: boolean } 
       generateDemoSnap('POSE 03: KERIS TAYUHAN'),
       generateDemoSnap('POSE 04: RAHAYU LESTARI'),
     ];
-    setPhotos(demoSnaps);
+    setPhotos(demoSnaps.slice(0, requiredPhotos));
   };
 
   function generateDemoSnap(label: string): string {
@@ -293,13 +303,13 @@ export function PhotoboothClient({ autoStart = false }: { autoStart?: boolean } 
     return canvas.toDataURL('image/jpeg');
   }
 
-  // Generate 4-Cut Vertical Strip (1:3 format at 800 x 2400)
+  // Generate Vertical Strip (supports both 4-cut and 3-cut frames)
   const generateStrip = useCallback(async () => {
-    if (photos.length < 4) return;
+    if (photos.length < requiredPhotos) return;
     const stripCanvas = document.createElement('canvas');
     try {
       const stripData = await renderPhotoboothStripCanvas(stripCanvas, {
-        photos,
+        photos: photos.slice(0, requiredPhotos),
         frameId: activeFrame,
         filterId: activeFilter,
         customText: customTitle,
@@ -309,13 +319,15 @@ export function PhotoboothClient({ autoStart = false }: { autoStart?: boolean } 
     } catch (err) {
       console.error('Error generating photo strip canvas:', err);
     }
-  }, [photos, activeFilter, activeFrame, customTitle, customMessage]);
+  }, [photos, requiredPhotos, activeFilter, activeFrame, customTitle, customMessage]);
 
   useEffect(() => {
-    if (photos.length === 4) {
+    if (photos.length >= requiredPhotos) {
       generateStrip();
+    } else {
+      setStripUrl(null);
     }
-  }, [photos, activeFilter, activeFrame, customTitle, customMessage, generateStrip]);
+  }, [photos, requiredPhotos, activeFilter, activeFrame, customTitle, customMessage, generateStrip]);
 
   // Handle Download Strip (PNG high-resolution)
   const handleDownloadStrip = () => {
@@ -472,7 +484,7 @@ export function PhotoboothClient({ autoStart = false }: { autoStart?: boolean } 
                         onClick={loadDemoSnaps}
                         className="text-[11px] text-[#C5A059] hover:underline font-mono cursor-pointer"
                       >
-                        Gunakan Foto Demo (4 Pose)
+                        Gunakan Foto Demo ({requiredPhotos} Pose)
                       </button>
                     </div>
                   </div>
@@ -484,7 +496,7 @@ export function PhotoboothClient({ autoStart = false }: { autoStart?: boolean } 
                 <div className="flex items-center gap-2 pt-1">
                   <button
                     onClick={handleTakeSnap}
-                    disabled={photos.length >= 4 || isCountingDown}
+                    disabled={photos.length >= requiredPhotos || isCountingDown}
                     className="px-4 py-3 bg-[#14110E] hover:bg-[#1C1610] disabled:opacity-40 text-[#F4EFE6] text-xs font-mono uppercase tracking-wider border border-[#C5A059]/40 rounded-xl transition-colors flex items-center gap-2 cursor-pointer"
                   >
                     <Camera className="w-3.5 h-3.5 text-[#C5A059]" />
@@ -492,10 +504,10 @@ export function PhotoboothClient({ autoStart = false }: { autoStart?: boolean } 
                   </button>
                   <button
                     onClick={handleTakeFourBurst}
-                    disabled={photos.length >= 4 || isCountingDown}
+                    disabled={photos.length >= requiredPhotos || isCountingDown}
                     className="flex-1 py-3 bg-[#C5A059] hover:bg-[#D5B36E] disabled:opacity-40 text-[#0C0A08] text-xs font-mono uppercase font-bold tracking-wider transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-md rounded-xl"
                   >
-                    <span>{isCountingDown ? 'Mengambil Pose...' : 'Burst 4 Pose'}</span>
+                    <span>{isCountingDown ? 'Mengambil Pose...' : `Burst ${requiredPhotos} Pose`}</span>
                   </button>
                   <button
                     onClick={stopCamera}
@@ -512,7 +524,7 @@ export function PhotoboothClient({ autoStart = false }: { autoStart?: boolean } 
             <div className="pt-3 border-t border-[#C5A059]/15">
               <div className="flex items-center justify-between gap-2 mb-2">
                 <span className="text-[10px] font-mono uppercase tracking-wider text-[#A89F91]">
-                  HASIL JEPRETAN ({photos.length}/4):
+                  HASIL JEPRETAN ({Math.min(photos.length, requiredPhotos)}/{requiredPhotos}):
                 </span>
                 {photos.length > 0 && (
                   <button
@@ -524,8 +536,8 @@ export function PhotoboothClient({ autoStart = false }: { autoStart?: boolean } 
                   </button>
                 )}
               </div>
-              <div className="grid grid-cols-4 gap-2">
-                {Array.from({ length: 4 }).map((_, idx) => {
+              <div className={`grid ${requiredPhotos === 3 ? 'grid-cols-3' : 'grid-cols-4'} gap-2`}>
+                {Array.from({ length: requiredPhotos }).map((_, idx) => {
                   const photo = photos[idx];
                   return (
                     <div
@@ -616,90 +628,199 @@ export function PhotoboothClient({ autoStart = false }: { autoStart?: boolean } 
             {/* Category Filter Tabs */}
             <div className="space-y-2 pt-2 border-t border-[#C5A059]/15">
               <span className="text-[10px] font-mono uppercase tracking-wider text-[#A89F91] font-bold block">
-                KATEGORI CORAK JAWA:
+                PILIHAN BINGKAI:
               </span>
               <div className="flex items-center gap-1.5 overflow-x-auto pb-1 px-1">
                 {CATEGORY_TABS.map((tab) => {
                   const isActive = selectedCategory === tab.id;
+                  const isChristmasTab = tab.id === 'christmas';
                   return (
                     <button
                       key={tab.id}
                       onClick={() => setSelectedCategory(tab.id)}
-                      className={`px-3 py-1.5 text-[11px] font-mono whitespace-nowrap rounded-full transition-all cursor-pointer ${
+                      className={`px-3 py-1.5 text-[11px] font-mono whitespace-nowrap rounded-full transition-all cursor-pointer inline-flex items-center gap-1 ${
                         isActive
-                          ? 'bg-[#C5A059] text-[#0C0A08] font-bold shadow-md'
+                          ? isChristmasTab
+                            ? 'bg-gradient-to-r from-[#B91C1C] to-[#991B1B] text-[#FFF5F5] font-bold shadow-md border border-[#F59E0B]/60'
+                            : 'bg-[#C5A059] text-[#0C0A08] font-bold shadow-md'
+                          : isChristmasTab
+                          ? 'bg-[#210C0D] text-[#FCA5A5] border border-[#DC2626]/45 hover:border-[#F59E0B]/70 hover:text-[#FFF5F5]'
                           : 'bg-[#0C0A08] text-[#A89F91] border border-[#C5A059]/25 hover:border-[#C5A059]/60 hover:text-[#F4EFE6]'
                       }`}
                     >
-                      {tab.label}
+                      {isChristmasTab && <Snowflake className="w-3 h-3 shrink-0" />}
+                      <span>{tab.label}</span>
                     </button>
                   );
                 })}
               </div>
             </div>
 
-            {/* 12 Cultural Frames Grid (Museum Specimen Cards) */}
-            <div className="grid grid-cols-2 gap-2.5 max-h-[320px] overflow-y-auto pr-1">
-              {filteredFrames.map((f, idx) => {
-                const isSelected = activeFrame === f.id;
-                return (
-                  <button
-                    key={f.id}
-                    onClick={() => setActiveFrame(f.id)}
-                    className={`p-2.5 border text-left text-xs transition-all relative flex flex-col justify-between cursor-pointer rounded-xl group overflow-hidden ${
-                      isSelected
-                        ? 'border-[#C5A059] bg-[#1E1712] text-[#F4EFE6] ring-1 ring-[#C5A059] shadow-[0_4px_16px_rgba(197,160,89,0.18)]'
-                        : 'border-[#C5A059]/20 bg-[#0E0B09] text-[#A89F91] hover:border-[#C5A059]/45 hover:bg-[#15110E]'
-                    }`}
-                  >
-                    {/* Header: Cultural Origin Tag & Selection / Catalog Number */}
-                    <div className="flex items-center justify-between mb-1.5 px-0.5">
-                      <span className="text-[9px] font-mono tracking-wider uppercase text-[#C5A059] font-bold truncate pr-1">
-                        {FRAME_ORIGIN_SHORT[f.id] || 'NUSANTARA'}
+            {/* Frame Picker Scroll Area */}
+            <div className="max-h-[380px] overflow-y-auto pr-1 space-y-4">
+              {/* SPECIAL SEPARATED SECTION: CHRISTMAS EDITION */}
+              {showChristmasSection && (
+                <div className="space-y-2.5">
+                  {/* Festive Section Divider */}
+                  <div className="flex items-center gap-2 pt-0.5">
+                    <div className="h-px flex-1 bg-gradient-to-r from-transparent via-[#DC2626]/70 to-[#F59E0B]/60" />
+                    <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-gradient-to-r from-[#3B0A0D] via-[#4C1014] to-[#132E1C] border border-[#DC2626]/55 shadow-sm shrink-0">
+                      <Snowflake className="w-3 h-3 text-[#FCD34D] shrink-0" />
+                      <span className="text-[10px] font-mono font-bold uppercase tracking-[0.16em] text-[#FFF5F5]">
+                        Christmas Edition
                       </span>
-                      {isSelected ? (
-                        <span className="px-1.5 py-0.5 bg-[#C5A059] text-[#0C0A08] text-[8.5px] font-mono font-bold tracking-wider rounded shadow-xs shrink-0">
-                          AKTIF
-                        </span>
-                      ) : (
-                        <span className="text-[8.5px] font-mono text-[#A89F91] shrink-0">
-                          #{String(idx + 1).padStart(2, '0')}
-                        </span>
-                      )}
-                    </div>
-
-                    {/* Visual Motif Asset Pattern Swatch Banner */}
-                    <div
-                      className="w-full h-11 rounded-lg mb-2 border overflow-hidden relative shadow-inner"
-                      style={{
-                        backgroundColor: f.palette.background,
-                        borderColor: isSelected ? f.palette.accentGold : 'rgba(197, 160, 89, 0.25)',
-                        backgroundImage: `url("/images/patterns/${f.id}.svg")`,
-                        backgroundRepeat: 'repeat',
-                        backgroundSize: '24px 24px',
-                      }}
-                    >
-                      {/* Subtle Vignette Gradient for Depth */}
-                      <div className="absolute inset-0 bg-gradient-to-r from-black/35 via-transparent to-black/35 pointer-events-none" />
-                    </div>
-
-                    {/* Frame Typography */}
-                    <div className="px-0.5">
-                      <span className="font-bold block text-[11.5px] leading-tight text-[#F4EFE6] group-hover:text-[#ECC47E] transition-colors font-serif">
-                        {f.name}
+                      <span className="text-[8.5px] font-mono font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded-full bg-[#B91C1C]/80 text-[#FEF08A]">
+                        Spesial Natal
                       </span>
                     </div>
+                    <div className="h-px flex-1 bg-gradient-to-l from-transparent via-[#16A34A]/60 to-[#F59E0B]/60" />
+                  </div>
 
-                    {/* Authentic Dual-Tone Frame Border Accent Ribbon */}
-                    <div
-                      className="w-full h-0.5 mt-2 rounded-full opacity-60 group-hover:opacity-100 transition-opacity"
-                      style={{
-                        background: `linear-gradient(to right, ${f.palette.borderOuter}, ${f.palette.accentGold}, transparent)`,
-                      }}
-                    />
-                  </button>
-                );
-              })}
+                  {/* Christmas Edition Frame Cards */}
+                  <div className="rounded-xl border border-[#DC2626]/35 bg-gradient-to-b from-[#230C0E]/75 via-[#180A0B]/85 to-[#0F1711]/75 p-2.5">
+                    <div className="grid grid-cols-2 gap-2.5">
+                      {CHRISTMAS_FRAMES.map((f) => {
+                        const isSelected = activeFrame === f.id;
+                        const cutCount = f.overlayImage?.photoCount ?? 4;
+                        return (
+                          <button
+                            key={f.id}
+                            onClick={() => setActiveFrame(f.id)}
+                            className={`p-2.5 border text-left text-xs transition-all relative flex flex-col justify-between cursor-pointer rounded-xl group overflow-hidden ${
+                              isSelected
+                                ? 'border-[#F59E0B] bg-[#2D1013] text-[#FFF5F5] ring-1 ring-[#F59E0B] shadow-[0_4px_18px_rgba(220,38,38,0.28)]'
+                                : 'border-[#DC2626]/30 bg-[#150A0B]/90 text-[#E2C8C8] hover:border-[#F59E0B]/60 hover:bg-[#220D10]'
+                            }`}
+                          >
+                            <div className="flex items-center justify-between mb-1.5 px-0.5 gap-1">
+                              <span className="text-[8.5px] font-mono tracking-wider uppercase text-[#FCA5A5] font-bold truncate">
+                                SPESIAL NATAL
+                              </span>
+                              {isSelected ? (
+                                <span className="px-1.5 py-0.5 bg-[#F59E0B] text-[#0C0A08] text-[8.5px] font-mono font-bold tracking-wider rounded shadow-xs shrink-0">
+                                  AKTIF
+                                </span>
+                              ) : (
+                                <span className="text-[8.5px] font-mono text-[#FCD34D]/90 bg-[#3B0E11] px-1.5 py-0.5 rounded border border-[#DC2626]/35 shrink-0">
+                                  {cutCount}-CUT
+                                </span>
+                              )}
+                            </div>
+
+                            {/* Real Christmas Frame Preview Thumbnail */}
+                            <div
+                              className="w-full h-24 rounded-lg mb-2 border overflow-hidden relative flex items-center justify-center p-1.5"
+                              style={{
+                                backgroundColor: '#0A0707',
+                                borderColor: isSelected ? '#F59E0B' : 'rgba(220, 38, 38, 0.35)',
+                              }}
+                            >
+                              {f.overlayImage && (
+                                <img
+                                  src={f.overlayImage.src}
+                                  alt={f.name}
+                                  className="h-full w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                                />
+                              )}
+                            </div>
+
+                            <div className="px-0.5">
+                              <span className="font-bold block text-[11.5px] leading-tight text-[#FFF5F5] group-hover:text-[#FCD34D] transition-colors font-serif">
+                                {f.name}
+                              </span>
+                            </div>
+
+                            <div
+                              className="w-full h-0.5 mt-2 rounded-full opacity-80 group-hover:opacity-100 transition-opacity"
+                              style={{
+                                background: `linear-gradient(to right, #DC2626, #F59E0B, #16A34A)`,
+                              }}
+                            />
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* REGULAR JAVANESE CULTURAL FRAMES */}
+              {filteredFrames.length > 0 && (
+                <div className="space-y-2.5">
+                  {showChristmasSection && (
+                    <div className="flex items-center gap-2 pt-1">
+                      <div className="h-px flex-1 bg-[#C5A059]/20" />
+                      <span className="text-[9.5px] font-mono uppercase tracking-[0.18em] text-[#A89F91] shrink-0">
+                        Koleksi Corak Jawa
+                      </span>
+                      <div className="h-px flex-1 bg-[#C5A059]/20" />
+                    </div>
+                  )}
+
+                  <div className="grid grid-cols-2 gap-2.5">
+                    {filteredFrames.map((f, idx) => {
+                      const isSelected = activeFrame === f.id;
+                      return (
+                        <button
+                          key={f.id}
+                          onClick={() => setActiveFrame(f.id)}
+                          className={`p-2.5 border text-left text-xs transition-all relative flex flex-col justify-between cursor-pointer rounded-xl group overflow-hidden ${
+                            isSelected
+                              ? 'border-[#C5A059] bg-[#1E1712] text-[#F4EFE6] ring-1 ring-[#C5A059] shadow-[0_4px_16px_rgba(197,160,89,0.18)]'
+                              : 'border-[#C5A059]/20 bg-[#0E0B09] text-[#A89F91] hover:border-[#C5A059]/45 hover:bg-[#15110E]'
+                          }`}
+                        >
+                          {/* Header: Cultural Origin Tag & Selection / Catalog Number */}
+                          <div className="flex items-center justify-between mb-1.5 px-0.5">
+                            <span className="text-[9px] font-mono tracking-wider uppercase text-[#C5A059] font-bold truncate pr-1">
+                              {FRAME_ORIGIN_SHORT[f.id] || 'NUSANTARA'}
+                            </span>
+                            {isSelected ? (
+                              <span className="px-1.5 py-0.5 bg-[#C5A059] text-[#0C0A08] text-[8.5px] font-mono font-bold tracking-wider rounded shadow-xs shrink-0">
+                                AKTIF
+                              </span>
+                            ) : (
+                              <span className="text-[8.5px] font-mono text-[#A89F91] shrink-0">
+                                #{String(idx + 1).padStart(2, '0')}
+                              </span>
+                            )}
+                          </div>
+
+                          {/* Visual Motif Asset Pattern Swatch Banner */}
+                          <div
+                            className="w-full h-11 rounded-lg mb-2 border overflow-hidden relative shadow-inner"
+                            style={{
+                              backgroundColor: f.palette.background,
+                              borderColor: isSelected ? f.palette.accentGold : 'rgba(197, 160, 89, 0.25)',
+                              backgroundImage: `url("/images/patterns/${f.id}.svg")`,
+                              backgroundRepeat: 'repeat',
+                              backgroundSize: '24px 24px',
+                            }}
+                          >
+                            {/* Subtle Vignette Gradient for Depth */}
+                            <div className="absolute inset-0 bg-gradient-to-r from-black/35 via-transparent to-black/35 pointer-events-none" />
+                          </div>
+
+                          {/* Frame Typography */}
+                          <div className="px-0.5">
+                            <span className="font-bold block text-[11.5px] leading-tight text-[#F4EFE6] group-hover:text-[#ECC47E] transition-colors font-serif">
+                              {f.name}
+                            </span>
+                          </div>
+
+                          {/* Authentic Dual-Tone Frame Border Accent Ribbon */}
+                          <div
+                            className="w-full h-0.5 mt-2 rounded-full opacity-60 group-hover:opacity-100 transition-opacity"
+                            style={{
+                              background: `linear-gradient(to right, ${f.palette.borderOuter}, ${f.palette.accentGold}, transparent)`,
+                            }}
+                          />
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
             </div>
 
             {/* Personalization Inputs */}
@@ -744,7 +865,7 @@ export function PhotoboothClient({ autoStart = false }: { autoStart?: boolean } 
             </div>
 
             {/* Action Buttons */}
-            {photos.length === 4 && stripUrl ? (
+            {photos.length >= requiredPhotos && stripUrl ? (
               <div className="space-y-2 pt-2 border-t border-[#C5A059]/20">
                 {/* Print to Printer Button (Primary Action) */}
                 <button
@@ -802,9 +923,9 @@ export function PhotoboothClient({ autoStart = false }: { autoStart?: boolean } 
               </div>
             ) : (
               <div className="p-3.5 bg-[#14110E] border border-[#C5A059]/20 rounded-xl text-center text-xs font-mono text-[#A89F91] space-y-1">
-                <span className="text-[#C5A059] block">AMBIL 4 POSE</span>
+                <span className="text-[#C5A059] block">AMBIL {requiredPhotos} POSE</span>
                 <p className="text-[10px] text-[#A89F91]/80">
-                  Strip 4-cut resolusi tinggi akan otomatis dirender setelah 4 foto terisi.
+                  Strip {requiredPhotos}-cut resolusi tinggi akan otomatis dirender setelah {requiredPhotos} foto terisi.
                 </p>
               </div>
             )}
