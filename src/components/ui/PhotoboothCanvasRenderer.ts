@@ -6,7 +6,22 @@
  * 100% Vector Canvas 2D paths — Zero CORS tainting risk, exportable to high-res PNG.
  */
 
-import { PhotoboothCulturalFrame, getFrameById } from '@/data/photoboothFrames';
+import { getFrameById } from '@/data/photoboothFrames';
+
+function loadImage(src: string, crossOrigin?: string): Promise<HTMLImageElement> {
+  return new Promise((resolve) => {
+    const img = new Image();
+    if (crossOrigin) {
+      img.crossOrigin = crossOrigin;
+    }
+    img.onload = () => resolve(img);
+    img.onerror = () => resolve(img);
+    img.src = src;
+    if (img.complete && img.naturalWidth > 0) {
+      resolve(img);
+    }
+  });
+}
 
 export interface RenderStripOptions {
   photos: string[];
@@ -657,25 +672,18 @@ export async function renderPhotoboothStripCanvas(
       ctx.fillRect(sx, sy, sw, sh);
 
       if (photos[i]) {
-        const img = new Image();
-        img.src = photos[i];
-        await new Promise((resolve) => {
-          img.onload = resolve;
-          img.onerror = resolve;
-        });
-        drawImageCover(ctx, img, sx, sy, sw, sh);
+        const img = await loadImage(photos[i]);
+        if (img.naturalWidth > 0) {
+          drawImageCover(ctx, img, sx, sy, sw, sh);
+        }
       }
     }
 
     // Draw the transparent PNG artwork overlay on top of the photos
-    const overlayImg = new Image();
-    overlayImg.crossOrigin = 'anonymous';
-    overlayImg.src = overlay.src;
-    await new Promise((resolve) => {
-      overlayImg.onload = resolve;
-      overlayImg.onerror = resolve;
-    });
-    ctx.drawImage(overlayImg, 0, 0, stripCanvas.width, stripCanvas.height);
+    const overlayImg = await loadImage(overlay.src, 'anonymous');
+    if (overlayImg.naturalWidth > 0) {
+      ctx.drawImage(overlayImg, 0, 0, stripCanvas.width, stripCanvas.height);
+    }
 
     return stripCanvas.toDataURL('image/png');
   }
@@ -788,13 +796,10 @@ export async function renderPhotoboothStripCanvas(
 
     // If photo exists, draw it; otherwise draw elegant placeholder
     if (photos[i]) {
-      const img = new Image();
-      img.src = photos[i];
-      await new Promise((resolve) => {
-        img.onload = resolve;
-        img.onerror = resolve;
-      });
-      drawImageCover(ctx, img, photoStartX, currentY, photoWidth, photoHeight);
+      const img = await loadImage(photos[i]);
+      if (img.naturalWidth > 0) {
+        drawImageCover(ctx, img, photoStartX, currentY, photoWidth, photoHeight);
+      }
     } else {
       // Clean cultural placeholder slot
       ctx.fillStyle = frame.palette.background;

@@ -53,6 +53,7 @@ export interface FrameOverlayConfig {
   height: number;
   photoCount: number;
   slots: OverlaySlotRect[];
+  viewfinderSlots: OverlaySlotRect[];
 }
 
 export interface FramePalette {
@@ -412,6 +413,12 @@ export const CHRISTMAS_FRAMES: PhotoboothCulturalFrame[] = [
         { x: 0.112, y: 0.464, w: 0.774, h: 0.175 },
         { x: 0.112, y: 0.664, w: 0.774, h: 0.178 },
       ],
+      viewfinderSlots: [
+        { x: 0.0, y: 0.0, w: 1.0, h: 0.258 },
+        { x: 0.036, y: 0.238, w: 0.928, h: 0.222 },
+        { x: 0.036, y: 0.44, w: 0.928, h: 0.219 },
+        { x: 0.036, y: 0.638, w: 0.928, h: 0.222 },
+      ],
     },
     palette: {
       background: '#1E0D0D',
@@ -448,6 +455,11 @@ export const CHRISTMAS_FRAMES: PhotoboothCulturalFrame[] = [
         { x: 0.084, y: 0.054, w: 0.838, h: 0.251 },
         { x: 0.084, y: 0.333, w: 0.838, h: 0.253 },
         { x: 0.084, y: 0.614, w: 0.838, h: 0.251 },
+      ],
+      viewfinderSlots: [
+        { x: 0.0, y: 0.0, w: 1.0, h: 0.32 },
+        { x: 0.0, y: 0.308, w: 1.0, h: 0.296 },
+        { x: 0.0, y: 0.59, w: 1.0, h: 0.295 },
       ],
     },
     palette: {

@@ -7,8 +7,48 @@ import { Sparkles } from 'lucide-react';
  * Displays authentic Javanese framing overlays, motif patterns, corner marks,
  * and edition badges while user is capturing photos.
  */
-export function JavaneseViewfinderOverlay({ frameId }: { frameId: FrameId }) {
+export function JavaneseViewfinderOverlay({
+  frameId,
+  currentPoseIndex = 0,
+}: {
+  frameId: FrameId;
+  currentPoseIndex?: number;
+}) {
   const frame = getFrameById(frameId);
+
+  // Live transparent PNG overlay for special image frames (e.g. Christmas Edition)
+  if (frame.overlayImage) {
+    const overlay = frame.overlayImage;
+    const poseIdx = Math.max(0, Math.min(currentPoseIndex, overlay.viewfinderSlots.length - 1));
+    const slice = overlay.viewfinderSlots[poseIdx] || overlay.slots[poseIdx];
+
+    return (
+      <div className="absolute inset-0 pointer-events-none z-20 select-none overflow-hidden">
+        {/* Live Christmas Frame Artwork cropped cleanly to the current pose slot */}
+        <img
+          src={overlay.src}
+          alt=""
+          aria-hidden="true"
+          style={{
+            position: 'absolute',
+            maxWidth: 'none',
+            width: `${(1 / slice.w) * 100}%`,
+            height: `${(1 / slice.h) * 100}%`,
+            left: `${-(slice.x / slice.w) * 100}%`,
+            top: `${-(slice.y / slice.h) * 100}%`,
+          }}
+          className="pointer-events-none select-none transition-all duration-300"
+        />
+
+        {/* Subtle pose indicator pill */}
+        <div className="absolute bottom-2.5 left-1/2 -translate-x-1/2 z-30">
+          <span className="text-[10px] font-mono tracking-wider uppercase bg-black/75 text-[#FDE68A] px-3 py-0.5 rounded-full border border-[#F59E0B]/45 backdrop-blur-sm shadow-md inline-block whitespace-nowrap">
+            {frame.name} • Pose {poseIdx + 1}/{overlay.photoCount}
+          </span>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="absolute inset-0 pointer-events-none z-20 flex flex-col justify-between p-3 sm:p-5 select-none overflow-hidden">
@@ -46,17 +86,15 @@ export function JavaneseViewfinderOverlay({ frameId }: { frameId: FrameId }) {
       )}
 
       {/* Repeating Cultural Motif Watermark Perimeter for Vector Cultural Frames */}
-      {!frame.overlayImage && (
-        <div
-          className="absolute inset-0 pointer-events-none z-10 opacity-25"
-          style={{
-            backgroundImage: `url('/images/patterns/${frame.id}.svg')`,
-            backgroundRepeat: 'repeat',
-            maskImage: 'radial-gradient(circle at center, transparent 72%, black 100%)',
-            WebkitMaskImage: 'radial-gradient(circle at center, transparent 72%, black 100%)',
-          }}
-        />
-      )}
+      <div
+        className="absolute inset-0 pointer-events-none z-10 opacity-25"
+        style={{
+          backgroundImage: `url('/images/patterns/${frame.id}.svg')`,
+          backgroundRepeat: 'repeat',
+          maskImage: 'radial-gradient(circle at center, transparent 72%, black 100%)',
+          WebkitMaskImage: 'radial-gradient(circle at center, transparent 72%, black 100%)',
+        }}
+      />
 
       {/* Top Bar with Cultural Edition Badge */}
       <div className="relative z-30 flex items-center justify-between">
@@ -72,7 +110,7 @@ export function JavaneseViewfinderOverlay({ frameId }: { frameId: FrameId }) {
           <span>{frame.javaneseName}</span>
         </div>
         <div className="text-[10px] font-mono text-amber-200/90 bg-black/75 px-2.5 py-1 rounded-lg border border-amber-500/30 backdrop-blur-md">
-          Format 1:3 • {frame.overlayImage?.photoCount ?? 4}-Cut Strip
+          Format 1:3 • 4-Cut Strip
         </div>
       </div>
 

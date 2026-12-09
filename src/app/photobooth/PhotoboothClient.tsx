@@ -86,6 +86,28 @@ export function PhotoboothClient({ autoStart = false }: { autoStart?: boolean } 
 
   const currentFrame = getFrameById(activeFrame);
   const requiredPhotos = currentFrame.overlayImage?.photoCount ?? 4;
+  const currentPoseIndex = Math.min(photos.length, requiredPhotos - 1);
+
+  // Compute exact 1:1 WYSIWYG video window style when using a transparent PNG overlay frame
+  const activeOverlay = currentFrame.overlayImage;
+  const activeVfSlice = activeOverlay
+    ? activeOverlay.viewfinderSlots[currentPoseIndex] || activeOverlay.slots[currentPoseIndex]
+    : null;
+  const activePhotoSlot = activeOverlay ? activeOverlay.slots[currentPoseIndex] : null;
+  const viewfinderAspectRatio =
+    cameraActive && activeOverlay && activeVfSlice
+      ? `${activeVfSlice.w * activeOverlay.width} / ${activeVfSlice.h * activeOverlay.height}`
+      : undefined;
+  const videoSlotPositionStyle: React.CSSProperties | undefined =
+    cameraActive && activeVfSlice && activePhotoSlot
+      ? {
+          position: 'absolute',
+          left: `${((activePhotoSlot.x - activeVfSlice.x) / activeVfSlice.w) * 100}%`,
+          top: `${((activePhotoSlot.y - activeVfSlice.y) / activeVfSlice.h) * 100}%`,
+          width: `${(activePhotoSlot.w / activeVfSlice.w) * 100}%`,
+          height: `${(activePhotoSlot.h / activeVfSlice.h) * 100}%`,
+        }
+      : undefined;
 
   // Filter regular Javanese cultural frames based on selected category
   const filteredFrames = useMemo(() => {
@@ -397,39 +419,59 @@ export function PhotoboothClient({ autoStart = false }: { autoStart?: boolean } 
           <div className="lg:col-span-5 p-5 space-y-4 flex flex-col justify-between bg-[#100D0A]">
             <div className="space-y-3">
               {/* Viewfinder Frame with Studio Reticles */}
-              <div className="relative aspect-[4/3] bg-[#0C0A08] border border-[#C5A059]/40 rounded-2xl overflow-hidden flex items-center justify-center">
-                {/* Darkroom Reticle Corner Accents */}
-                <div className="absolute top-2.5 left-2.5 w-4 h-4 border-t-2 border-l-2 border-[#C5A059] pointer-events-none z-20" />
-                <div className="absolute top-2.5 right-2.5 w-4 h-4 border-t-2 border-r-2 border-[#C5A059] pointer-events-none z-20" />
-                <div className="absolute bottom-2.5 left-2.5 w-4 h-4 border-b-2 border-l-2 border-[#C5A059] pointer-events-none z-20" />
-                <div className="absolute bottom-2.5 right-2.5 w-4 h-4 border-b-2 border-r-2 border-[#C5A059] pointer-events-none z-20" />
+              <div
+                style={viewfinderAspectRatio ? { aspectRatio: viewfinderAspectRatio } : undefined}
+                className={`relative ${
+                  viewfinderAspectRatio ? 'w-full max-h-[380px] mx-auto' : 'aspect-[4/3]'
+                } bg-[#0C0A08] border border-[#C5A059]/40 rounded-2xl overflow-hidden flex items-center justify-center transition-all duration-300`}
+              >
+                {/* Darkroom Reticle Corner Accents (hidden for full-artwork overlay frames) */}
+                {!currentFrame.overlayImage && (
+                  <>
+                    <div className="absolute top-2.5 left-2.5 w-4 h-4 border-t-2 border-l-2 border-[#C5A059] pointer-events-none z-20" />
+                    <div className="absolute top-2.5 right-2.5 w-4 h-4 border-t-2 border-r-2 border-[#C5A059] pointer-events-none z-20" />
+                    <div className="absolute bottom-2.5 left-2.5 w-4 h-4 border-b-2 border-l-2 border-[#C5A059] pointer-events-none z-20" />
+                    <div className="absolute bottom-2.5 right-2.5 w-4 h-4 border-b-2 border-r-2 border-[#C5A059] pointer-events-none z-20" />
+                  </>
+                )}
 
                 {/* White Flash overlay */}
                 {flash && (
                   <div className="absolute inset-0 bg-white z-50 animate-out fade-out duration-200 pointer-events-none" />
                 )}
 
-                {/* Countdown Overlay */}
+                {/* Countdown Overlay (kept clear so face & frame decorations stay visible during burst) */}
                 {countdownNum && (
-                  <div className="absolute inset-0 z-40 bg-black/60 backdrop-blur-[2px] flex items-center justify-center">
-                    <span className="text-8xl font-editorial font-bold text-[#C5A059] animate-ping">
+                  <div className="absolute inset-0 z-40 bg-black/15 pointer-events-none flex items-center justify-center">
+                    <span className="text-8xl font-editorial font-bold text-[#FCD34D] drop-shadow-[0_6px_22px_rgba(0,0,0,0.95)] animate-ping">
                       {countdownNum}
                     </span>
                   </div>
                 )}
 
-                {/* Live Video Element */}
+                {/* Live Video Element (positioned 1:1 inside the exact photo cutout for overlay frames) */}
                 <video
                   ref={videoRef}
                   autoPlay
                   playsInline
                   muted
-                  style={{ filter: getFilterStyle(activeFilter), transform: 'scaleX(-1)' }}
-                  className={`w-full h-full object-cover ${cameraActive ? 'block' : 'hidden'}`}
+                  style={{
+                    ...videoSlotPositionStyle,
+                    filter: getFilterStyle(activeFilter),
+                    transform: 'scaleX(-1)',
+                  }}
+                  className={`${
+                    videoSlotPositionStyle ? 'object-cover' : 'w-full h-full object-cover'
+                  } ${cameraActive ? 'block' : 'hidden'}`}
                 />
 
-                {/* Javanese Cultural Viewfinder Overlay */}
-                {cameraActive && <JavaneseViewfinderOverlay frameId={activeFrame} />}
+                {/* Live Viewfinder Frame Overlay */}
+                {cameraActive && (
+                  <JavaneseViewfinderOverlay
+                    frameId={activeFrame}
+                    currentPoseIndex={currentPoseIndex}
+                  />
+                )}
 
                 {/* Fallback Screen when camera is not ready */}
                 {!cameraActive && (
