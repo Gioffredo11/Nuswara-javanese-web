@@ -28,6 +28,24 @@ export function HeroSection() {
           </div>
         </ParallaxHero>
 
+        {/* Christmas Decorative Accents */}
+        <Image
+          src="/images/christmas/hero-merry-christmas-ribbon.png"
+          alt=""
+          aria-hidden="true"
+          width={582}
+          height={498}
+          className="absolute top-18 left-3 sm:top-20 sm:left-5 lg:top-5 lg:left-6 xl:top-6 xl:left-8 z-10 pointer-events-none select-none w-24 sm:w-32 md:w-36 lg:w-44 xl:w-52 h-auto -rotate-3 drop-shadow-[0_10px_24px_rgba(0,0,0,0.75)]"
+        />
+        <Image
+          src="/images/christmas/hero-christmas-tree.png"
+          alt=""
+          aria-hidden="true"
+          width={522}
+          height={559}
+          className="absolute bottom-2 right-3 sm:bottom-4 sm:right-14 lg:bottom-5 lg:right-16 xl:bottom-6 xl:right-20 z-10 pointer-events-none select-none w-32 sm:w-44 md:w-52 lg:w-60 xl:w-68 h-auto drop-shadow-[0_12px_28px_rgba(0,0,0,0.85)]"
+        />
+
         {/* Left: Asymmetrical Editorial Typography */}
         <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 relative z-20 w-full my-auto py-12 lg:py-16">
           <ScrollReveal direction="up" distance={30} delay={100}>
